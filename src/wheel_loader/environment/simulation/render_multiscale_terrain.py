@@ -12,6 +12,7 @@ def render(folder):
     folder=Path(folder)
     with np.load(folder/'motion.npz') as archive:a={k:archive[k] for k in archive.files}
     result=json.loads((folder/'result.json').read_text());ledger=json.loads((folder/'accounting.json').read_text())
+    force_audit=json.loads((folder/'force_audit.json').read_text()) if (folder/'force_audit.json').exists() else None
     m=mujoco.MjModel.from_binary_path(str(folder/'compiled_model.mjb'));d=mujoco.MjData(m)
     m.vis.headlight.ambient[:]=[.6,.6,.6];m.vis.headlight.diffuse[:]=[.5,.5,.5]
     ground=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_GEOM,'ground');m.geom_pos[ground,2]=-.003
@@ -59,6 +60,12 @@ def render(folder):
             lines=[f'{result["case"].upper()} | t={row[0]:.2f} s',f'Cell: {result["cell_m"]:.2f} m',f'Particle d: {result["particle_diameter_m"]:.2f} m',f'Active slots: {int(row[13])}','',
                 f'Bank: {l["resting_continuum_mass_kg"]:.1f} kg',f'Particles: {l["active_particle_mass_kg"]:.1f} kg',f'Fluid: {l["fluidized_mass_kg"]:.1f} kg',f'Bucket: {l["bucket_retained_mass_kg"]:.1f} kg',f'Spill/exit: {l["spilled_exited_mass_kg"]:.1f} kg',f'Balance: {l["mass_residual_kg"]:.1e} kg','',
                 f'Resolved force: {np.linalg.norm(row[4:7]):.0f} N','Reaction is INCOMPLETE','Fluid force feedback missing','', 'Cyan: failure plane boundary','Brown bank: resting continuum','NO full-pile DEM','NO breakout/retention test','NO material calibration']
+            if force_audit is not None:
+                audit=force_audit[min(i*5,len(force_audit)-1)]
+                lines=[f'PENETRATION | t={row[0]:.2f} s',f'Cell / d: {result["cell_m"]:.2f}/{result["particle_diameter_m"]:.2f} m',
+                    f'Live particles: {int(row[13])}',f'Bucket: {l["bucket_retained_mass_kg"]:.1f} kg',f'Active zone: {audit["active_zone_mass_kg"]:.1f} kg',f'Fluid: {l["fluidized_mass_kg"]:.1f} kg',f'Balance: {l["mass_residual_kg"]:.1e} kg','',
+                    f'|sum F|: {audit["resultant_N"]:.0f} N',f'sum |F|: {audit["sum_magnitudes_N"]:.0f} N',f'Contacts: {audit["contact_count"]}',f'Normal stress: {audit["normal_stress_Pa"]:.0f} Pa',f'Shear cap: {audit["shear_limit_N"]:.0f} N',f'Bank shear: {audit["strength_force_norm_N"]:.0f} N',f'Tool work: {audit["tool_work_J"]:.1f} J','',
+                    'Prescribed boundary replay','Weight-based normal load','Fluid reaction INCOMPLETE','Energy gate NOT PASSED','Not calibrated / no breakout']
             for k,text in enumerate(lines):draw.text((970,90+26*k),text,font=font,fill=(221,228,235))
             # Eulerian residual is shown as a mass map, never fake particles.
             heat=a['fluid_column_mass'][i];norm=max(float(heat.max()),1e-9)
