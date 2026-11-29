@@ -1,0 +1,19 @@
+# Opt-in single-tool research fixture, not a production training terrain.
+backend: multiscale_terrain
+material:
+  bulk_density_kg_m3: 1727.0
+  internal_friction_deg: 32.0
+  cohesion_pa: 0.0
+  dilatancy_deg: 8.0
+  solid_density_kg_m3: 2590.0
+resolution:
+  cell_m: 0.1
+  particle_diameter_m: 0.08
+  particle_capacity: 384
+fixture:
+  case: bucket
+  duration_s: 5.0
+  penetration_m: 1.2
+# Physical PSD is deliberately unspecified and independent of numerical diameter.
+# Dilatancy is stored as provenance; a constitutive dilatancy/compaction law and
+# aggregate failure constraints are not implemented. Fluid reaction is missing.
