@@ -7,6 +7,7 @@
 - `evaluation/` owns repeatable checks. `training/` selects the vehicle and enforces prerequisites; foundation mode currently performs geometry validation, not learning.
 - Diagnostic wheel/bucket contact sensors and full V-cycle motion rehearsals, with an optional immovable rigid-pile contact test, are implemented. An experimental deterministic material scoop now couples coarse free grains to the v1 loader in the existing native CPU diagnostic path; [M2 acceptance is incomplete](../experiments/M2_SCRIPTED_SCOOP.md). Policy observations, rewards and learned policies remain deferred. Do not create substitute implementations that imply these work already.
 - Default: WA320 plus rigid pile. Registry exposes Komodo reference metadata only with explicit opt-in, never importing its implementation.
+- An opt-in [CAD vehicle prototype](../simulation/CAT_PROTOTYPE.md) is the current local exploration vehicle. Its code is published separately; external assets remain local, physics are uncalibrated, and scoop acceptance is incomplete. WA320 commands retain their existing defaults for reproducibility.
 - Optional Autoware adapters remain outside the core. Match units, frames and semantics; an articulation angle is not an Ackermann tire angle. Lift/curl need loader-specific contracts.
 
 ## Canonical gates
