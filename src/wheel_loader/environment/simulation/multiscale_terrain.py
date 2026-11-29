@@ -78,15 +78,22 @@ def build_scene(bank,kind,diameter,capacity,dt):
     return m,root,dict(rotation=rotation,lip=lip,origin=origin,width=width,polygon=polygon,halfwidth=halfwidth,separation=separation)
 
 
-def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penetration=1.2,material=None):
+def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penetration=1.2,material=None,validation=None):
     import mujoco
     from scipy.spatial import cKDTree
     from wheel_loader.evaluation.material_accounting import inside_bucket,AcquisitionFunnel
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     if kind not in {'blade','bucket','static'} or cell<=0 or diameter<=0 or capacity<0 or duration<=0 or penetration<=0:
         raise ValueError('Invalid multiscale fixture configuration')
-    dt=.002;cadence=5;bank=create_bank(cell,material);initial_height=bank.height.copy()
+    dt=.002;cadence=5;bank=create_bank(cell,material)
+    if validation is not None:
+        from .multiscale_validation import controlled_bank
+        bank=controlled_bank(cell,material)
+    initial_height=bank.height.copy()
     m,xml,tool=build_scene(bank,'blade' if kind=='static' else kind,diameter,capacity,dt)
+    if validation is not None:
+        from .multiscale_validation import configure_bank_interface
+        configure_bank_interface(m,xml)
     ET.indent(xml);ET.ElementTree(xml).write(output/'scene.xml',encoding='unicode')
     d=mujoco.MjData(m);r=diameter/2
     bodies=np.array([mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,f'active_{i}') for i in range(capacity)],int)
@@ -112,17 +119,25 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                 candidates.append([x+(j%2+k%2)*spacing/2,y+(k%2)*spacing*np.sqrt(3)/6,z])
     candidates=np.asarray(candidates)
     activated_total=0.;max_fluid_fraction=0.;max_residual=0.;max_inside=0.
+    audit=None
+    if validation is not None:
+        from .multiscale_validation import ValidationAudit
+        audit=ValidationAudit(bank,m,d,tool,toolbody,tool_geoms,bodies,geoms,q,v,dt,validation)
+
     for step in range(round(duration/dt)+1):
         t=step*dt
         # Smooth straight penetration only: no curl, lift or full scoop controller.
         progress=np.clip((t-.5)/3.,0,1);smooth=progress*progress*(3-2*progress)
         d.ctrl[0]=0. if kind=='static' else penetration*smooth;d.ctrl[1]=0.
         d.qfrc_applied[:]=0;d.qfrc_applied[zv]=tool_mass*9.81
+        if audit is not None:audit.prescribe(t,penetration,kind)
+
         if bank.height.max()>3.:raise RuntimeError('Height-field capacity exceeded; no material discarded')
         m.hfield_data[:]=bank.height.ravel()/3.
         mujoco.mj_forward(m,d)
         edge=d.xpos[toolbody]+tool['rotation']@tool['lip']
         if step%cadence==0:
+            if audit is not None:audit.begin_transfer(live)
             newborn[:]=False
             probe=np.array([edge[:2],edge[:2]+[cell,0.]])
             surface=bank.surface(probe);reference_surface=bank.surface(probe,initial_height);slope=float(np.rad2deg(np.arctan2(reference_surface[1]-reference_surface[0],cell)))
@@ -214,14 +229,20 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                 for event in funnel.events[first_event:]:event['generation']=int(generation[event['id']])
                 for i in np.flatnonzero(live&inside&funnel.entered):verified_acquired.add((int(i),int(generation[i])))
             ledger=bank.accounting(particle_mass[live],inside[live],ever_inside[live]&~inside[live])
+            if audit is not None:audit.observe(t,wedge,live,inside,initial_height,ledger)
+
             max_residual=max(max_residual,abs(ledger['mass_residual_kg']));max_inside=max(max_inside,ledger['bucket_retained_mass_kg'])
             fluid_fraction=ledger['fluidized_mass_kg']/max(activated_total,1e-12);max_fluid_fraction=max(max_fluid_fraction,fluid_fraction)
             ledgers.append(dict(time_s=t,**ledger))
             rows.append([t,*edge,*reaction,*grain_force,*bank_force,int(live.sum()),activated_total,ledger['bucket_retained_mass_kg'],ledger['fluidized_mass_kg'],float(np.linalg.norm(linear[live],axis=1).mean()) if live.any() else 0.])
             states.append(d.qpos.copy());velocities.append(d.qvel.copy());heights.append(bank.height.copy());fluids.append(bank.fluid.sum(0).copy());masks.append(live.copy())
             wedges.append([np.nan]*5 if wedge is None else [*edge,wedge.plane_angle_rad,tool['width']])
+        if audit is not None and step%cadence!=0:
+            audit.observe(t,wedge,live,inside,initial_height,ledger)
         maxwarnings=np.maximum(maxwarnings,[w.number for w in d.warning])
-        if step<round(duration/dt):mujoco.mj_step(m,d)
+        if step<round(duration/dt):
+            if audit is not None:audit.project(wedge,live)
+            mujoco.mj_step(m,d)
     rows=np.asarray(rows);wall=time.monotonic()-start
     result={'backend':'multiscale_terrain','case':kind,'cell_m':cell,'particle_diameter_m':diameter,'particle_capacity':capacity,
         'material':vars(bank.material),'initial_particle_count':0,'max_live_particle_count':int(np.max(np.sum(masks,axis=1))),
@@ -242,6 +263,9 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
             'Kinematically guided two-slide tool fixture; existing CAT bucket shell only. Vehicle mechanism/controller unmodified.',
             'Heightfield has no overhangs; resting bank is a rigid substrate with conservative voxel/particle exchange.',
             'Bucket occupancy is geometric, not proof of retention through breakout. Single straight penetration only.']}
+    if audit is not None:
+        result['validation']=audit.save(output)
+        result['limitations'][1]='Weight-supported aggregate Mohr-Coulomb projection enabled only when requested. No solved confinement/stress or dilatant volume flow; native particle-bank tangential friction disabled in validation mode to avoid counting bank shear twice. Tool reaction remains resolved-contact only.'
     np.savez_compressed(output/'motion.npz',rows=rows,qpos=states,qvel=velocities,height=heights,fluid_column_mass=fluids,active=masks,wedge=wedges,x=bank.x,y=bank.y,initial_height=initial_height)
     np.savez_compressed(output/'terrain_final.npz',resting_mass=bank.mass,fluid_mass=bank.fluid,fluid_velocity=bank.fluid_velocity,compaction=bank.compaction,occupancy=bank.occupancy(),x=bank.x,y=bank.y,z=bank.z)
     (output/'conversion_events.json').write_text(json.dumps({'events':bank.transfer_log,'deposited_momentum_kg_m_s':bank.deposited_momentum.tolist(),'deposited_kinetic_energy_J':bank.deposited_kinetic_energy},indent=2)+'\n')

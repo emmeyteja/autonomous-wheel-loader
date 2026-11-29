@@ -31,3 +31,32 @@ def test_initial_pool_has_no_contacts_and_no_represented_soil_mass():
     assert d.ncon==0
     assert bank.accounting([],[])['active_particle_mass_kg']==0
     assert bank.fluid.sum()==0
+
+
+@pytest.mark.parametrize('strength,force_audit',[(True,False),(False,True)])
+def test_validation_switches_are_independent_and_static_energy_is_unchanged(tmp_path,strength,force_audit):
+    from wheel_loader.environment.simulation.multiscale_terrain import run
+    result=run(tmp_path/'static',kind='static',cell=.2,diameter=.12,capacity=0,duration=.02,
+               validation=dict(strength=strength,force_audit=force_audit))
+    audit=result['validation']
+    assert audit['strength_enabled']==strength
+    assert audit['force_audit_enabled']==force_audit
+    assert audit['energy_balance_residual_J']==0
+    assert audit['tool_work_J']==0
+    assert result['resting_height_change_max_m']==0
+    assert result['max_mass_residual_kg']==0
+
+
+def test_validation_bank_contacts_are_normal_only():
+    from wheel_loader.environment.simulation.multiscale_validation import configure_bank_interface
+    bank=create_bank(.2);m,xml,_=build_scene(bank,'blade',.1,1,.002)
+    configure_bank_interface(m,xml);m.hfield_data[:]=0
+    d=mujoco.MjData(m);b=m.body('active_0').id;g=m.geom('active_geom_0').id
+    q=m.jnt_qposadr[m.body_jntadr[b]]
+    d.qpos[q:q+7]=[2,0,.15,1,0,0,0]
+    m.geom_contype[g]=4;m.geom_conaffinity[g]=7;m.body_contype[b]=4;m.body_conaffinity[b]=7;m.body_gravcomp[b]=0
+    dimensions=[]
+    for _ in range(200):
+        mujoco.mj_step(m,d)
+        dimensions.extend(c.dim for c in d.contact if g in (c.geom1,c.geom2))
+    assert dimensions and set(dimensions)=={1}
