@@ -1,6 +1,7 @@
 """Opt-in diagnostic hooks; never used by the baseline or full-DEM controller."""
 
 import json
+from dataclasses import replace
 
 import numpy as np
 
@@ -159,6 +160,16 @@ class ValidationAudit:
             self.bank.material.internal_friction_deg,
             self.bank.material.cohesion_pa,
         )
+        if not self.options.get("force_feedback", True):
+            # Evaluate strength without applying its impulse. Native collision
+            # response remains enabled; only the new aggregate force is disabled.
+            self.latest = replace(
+                result,
+                delta_velocity=np.zeros(3),
+                force=np.zeros(3),
+                kinetic_change_J=0.0,
+            )
+            return
         self.d.qvel[self.v[ids, None] + np.arange(3)] += result.delta_velocity
         self.bank.fluid_velocity[tuple(vox.T)] += result.delta_velocity
         self.dissipation -= result.kinetic_change_J
@@ -277,6 +288,9 @@ class ValidationAudit:
             "prescribed_trajectory": True,
             "strength_enabled": self.options.get("strength", True),
             "force_audit_enabled": self.options.get("force_audit", True),
+            "aggregate_force_feedback_enabled": self.options.get(
+                "force_feedback", True
+            ),
             "normal_load_closure": "aggregate weight projected on failure plane; not solved stress or tool confinement",
             "dilatancy": "8 degree reference stored; volume flow rule NOT implemented",
             "plastic_dissipation_J": self.dissipation,

@@ -60,3 +60,19 @@ def test_validation_bank_contacts_are_normal_only():
         mujoco.mj_step(m,d)
         dimensions.extend(c.dim for c in d.contact if g in (c.geom1,c.geom2))
     assert dimensions and set(dimensions)=={1}
+
+
+@pytest.mark.parametrize('feedback',[False,True])
+def test_aggregate_strength_can_be_evaluated_without_force_feedback(feedback):
+    from wheel_loader.environment.simulation.multiscale_validation import ValidationAudit
+    from wheel_loader.terrain.multiscale import FailureWedge
+    bank=create_bank(.2);m,_,tool=build_scene(bank,'blade',.08,1,.002)
+    d=mujoco.MjData(m);body=m.body('active_0').id;geom=m.geom('active_geom_0').id
+    q=m.jnt_qposadr[m.body_jntadr[body]];v=m.jnt_dofadr[m.body_jntadr[body]]
+    d.qpos[q:q+3]=[1.5,0,.3];d.qvel[v]=1
+    audit=ValidationAudit(bank,m,d,tool,m.body('tool').id,{m.geom('blade').id},np.array([body]),np.array([geom]),np.array([q]),np.array([v]),.002,dict(strength=True,force_feedback=feedback))
+    before=d.qvel.copy()
+    audit.project(FailureWedge((1.4,0,.18),2,90,0,32),np.array([True]))
+    assert audit.latest.shear_limit_N>0
+    assert np.array_equal(before,d.qvel)==(not feedback)
+    assert (audit.dissipation>0)==feedback
