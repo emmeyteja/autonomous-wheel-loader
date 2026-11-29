@@ -45,3 +45,5 @@ python -m wheel_loader.terrain.aggregate_moments
 ```
 
 The separate material-column analyzer takes a directory containing existing `gravel` and `dry_sand` column recordings. Those contact profiles differ from the loader pile; their results do not validate this scene. Dry sand remains a separate uncalibrated target.
+
+- The separate [multiscale terrain experiment](../experiments/MULTISCALE_TERRAIN_PROTOTYPE.md) adds a continuum bank and active-zone conversion. It does not replace this full-DEM reference path or its controller.

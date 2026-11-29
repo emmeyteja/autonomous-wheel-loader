@@ -1,0 +1,79 @@
+"""Render measured multiscale single-tool states, not a fabricated filling movie."""
+import argparse,json,os,subprocess
+from pathlib import Path
+os.environ.setdefault('MUJOCO_GL','egl')
+import numpy as np
+
+
+def render(folder):
+    import mujoco
+    from PIL import Image,ImageDraw,ImageFont
+    from wheel_loader.evaluation.material_accounting import inside_bucket
+    folder=Path(folder)
+    with np.load(folder/'motion.npz') as archive:a={k:archive[k] for k in archive.files}
+    result=json.loads((folder/'result.json').read_text());ledger=json.loads((folder/'accounting.json').read_text())
+    m=mujoco.MjModel.from_binary_path(str(folder/'compiled_model.mjb'));d=mujoco.MjData(m)
+    m.vis.headlight.ambient[:]=[.6,.6,.6];m.vis.headlight.diffuse[:]=[.5,.5,.5]
+    ground=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_GEOM,'ground');m.geom_pos[ground,2]=-.003
+    r=mujoco.Renderer(m,height=720,width=960);cam=mujoco.MjvCamera();cam.lookat[:]=[1.9,0,.45];cam.azimuth=135;cam.elevation=-24;cam.distance=7.5
+    options=mujoco.MjvOption();options.geomgroup[3]=0
+    font=ImageFont.truetype('DejaVuSansMono.ttf',14);large=ImageFont.truetype('DejaVuSansMono.ttf',17)
+    ids=[i for i in range(m.nbody) if (mujoco.mj_id2name(m,mujoco.mjtObj.mjOBJ_BODY,i) or '').startswith('active_')]
+    geoms=np.array([np.flatnonzero(m.geom_bodyid==i)[0] for i in ids],int)
+    bucket=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,'bucket')
+    if bucket>=0:
+        from .cat_prototype.paths import ASSET_ROOT
+        with np.load(ASSET_ROOT/'cavity_reference.npz') as cavity:polygon=cavity['polygon_xz'].copy();halfwidth=float(cavity['half_width_m'])
+    def line(p1,p2):
+        g=r.scene.geoms[r.scene.ngeom];mujoco.mjv_initGeom(g,mujoco.mjtGeom.mjGEOM_LINE,np.zeros(3),np.zeros(3),np.eye(3).ravel(),np.array([.15,.9,.9,1],np.float32))
+        mujoco.mjv_connector(g,mujoco.mjtGeom.mjGEOM_LINE,3,np.asarray(p1),np.asarray(p2));r.scene.ngeom+=1
+    out=folder/'replay.mp4'
+    with subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','25','-i','-','-an','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(out)],stdin=subprocess.PIPE) as proc:
+        for i in range(0,len(a['rows']),4):
+            row=a['rows'][i];d.qpos[:]=a['qpos'][i];d.qvel[:]=a['qvel'][i]
+            m.hfield_data[:]=a['height'][i].ravel()/3
+            mujoco.mjr_uploadHField(m,r._mjr_context,0)
+            mujoco.mj_kinematics(m,d)
+            live=a['active'][i];inside=np.zeros(len(ids),bool)
+            if bucket>=0 and live.any():
+                local=(d.xpos[np.asarray(ids)[live]]-d.xpos[bucket])@d.xmat[bucket].reshape(3,3)
+                inside[live]=inside_bucket(local,polygon,halfwidth,np.full(live.sum(),result['particle_diameter_m']/2))
+            if len(ids):
+                m.geom_rgba[geoms]=[.74,.5,.24,1];m.geom_rgba[geoms[inside]]=[.15,.8,.35,1]
+            r.update_scene(d,cam,scene_option=options)
+            w=a['wedge'][i]
+            if np.isfinite(w).all():
+                x,y,z,angle,width=w;candidate=a['x'][a['x']>=x]
+                central=a['initial_height'][np.argmin(abs(a['y']-y))]
+                surface=np.interp(candidate,a['x'],central);above=surface>z+(candidate-x)*np.tan(angle)
+                end=float(candidate[np.flatnonzero(above)[-1]]) if above.any() else x
+                ze=z+(end-x)*np.tan(angle)
+                line([x,y-width/2,z],[x,y+width/2,z])
+                for side in [-1,1]:line([x,y+side*width/2,z],[end,y+side*width/2,ze])
+                line([end,y-width/2,ze],[end,y+width/2,ze])
+            frame=Image.new('RGB',(1280,720),(18,23,30));frame.paste(Image.fromarray(r.render()),(0,0));draw=ImageDraw.Draw(frame)
+            draw.rectangle((0,0,1280,65),fill=(18,23,30))
+            draw.text((15,10),'MULTISCALE TERRAIN | RESEARCH PROTOTYPE | FORCE GATE INCOMPLETE',font=large,fill='white')
+            draw.text((15,38),'Recorded physics replay 1x | bank starts with ZERO particles | green: geometric bucket occupancy',font=font,fill=(255,197,84))
+            l=ledger[i]
+            lines=[f'{result["case"].upper()} | t={row[0]:.2f} s',f'Cell: {result["cell_m"]:.2f} m',f'Particle d: {result["particle_diameter_m"]:.2f} m',f'Active slots: {int(row[13])}','',
+                f'Bank: {l["resting_continuum_mass_kg"]:.1f} kg',f'Particles: {l["active_particle_mass_kg"]:.1f} kg',f'Fluid: {l["fluidized_mass_kg"]:.1f} kg',f'Bucket: {l["bucket_retained_mass_kg"]:.1f} kg',f'Spill/exit: {l["spilled_exited_mass_kg"]:.1f} kg',f'Balance: {l["mass_residual_kg"]:.1e} kg','',
+                f'Resolved force: {np.linalg.norm(row[4:7]):.0f} N','Reaction is INCOMPLETE','Fluid force feedback missing','', 'Cyan: failure plane boundary','Brown bank: resting continuum','NO full-pile DEM','NO breakout/retention test','NO material calibration']
+            for k,text in enumerate(lines):draw.text((970,90+26*k),text,font=font,fill=(221,228,235))
+            # Eulerian residual is shown as a mass map, never fake particles.
+            heat=a['fluid_column_mass'][i];norm=max(float(heat.max()),1e-9)
+            rgb=np.zeros(heat.shape+(3,),np.uint8);rgb[:]=[30,32,42]
+            rgb[...,0]+=(160*heat/norm).astype(np.uint8);rgb[...,2]+=(160*heat/norm).astype(np.uint8)
+            inset=Image.fromarray(rgb[::-1]).resize((260,190),Image.Resampling.NEAREST)
+            frame.paste(inset,(15,505));draw.rectangle((15,480,365,505),fill=(18,23,30))
+            draw.text((22,484),'Fluid mass map (scaled per frame)',font=font,fill='white')
+            proc.stdin.write(frame.tobytes())
+            if i in (0,300,500):frame.save(folder/f'frame_{i:04d}.png')
+        proc.stdin.close();assert proc.wait()==0
+    r.close();print(out)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('folder',type=Path);render(p.parse_args().folder)
+
+if __name__=='__main__':main()

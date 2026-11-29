@@ -247,4 +247,3 @@ def make_continuum_pile(cell=.15,material=None):
     X,Y=np.meshgrid(x,y);slope=np.tan(np.deg2rad(27))
     height=np.maximum(0,np.minimum.reduce([np.full_like(X,.75),(X-.8)*slope,(5.-X)*slope,(2.3-abs(Y))*slope]))
     return ContinuumBank(x,y,cell,3.,height,material or BankMaterial())
-
