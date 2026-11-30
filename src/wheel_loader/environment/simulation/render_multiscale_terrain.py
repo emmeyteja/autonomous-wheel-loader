@@ -35,7 +35,8 @@ def render(folder):
         mujoco.mjv_connector(g,mujoco.mjtGeom.mjGEOM_LINE,3,np.asarray(p1),np.asarray(p2));r.scene.ngeom+=1
     out=folder/'replay.mp4'
     with subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','25','-i','-','-an','-c:v','libx264','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(out)],stdin=subprocess.PIPE) as proc:
-        for i in range(0,len(a['rows']),4):
+        frame_indices=sorted(set(range(0,len(a['rows']),4))|{len(a['rows'])-1})
+        for i in frame_indices:
             row=a['rows'][i];d.qpos[:]=a['qpos'][i];d.qvel[:]=a['qvel'][i]
             m.hfield_data[:]=a['height'][i].ravel()/3
             mujoco.mjr_uploadHField(m,r._mjr_context,0)
@@ -77,10 +78,13 @@ def render(folder):
                 control=cat_control[min(i,len(cat_control)-1)]
                 draw.rectangle((0,0,1280,65),fill=(18,23,30))
                 closure_failed=result['cat_scoop']['peak_equality_residual_m']>.001
-                draw.text((15,10),'CAT SCOOP | '+result['cat_scoop']['mode'].upper()+' | SOIL INCOMPLETE'+(' | CLOSURE FAILED' if closure_failed else ''),font=large,fill='white')
-                draw.text((15,38),'Recorded finite-force dynamics 1x | paper-inspired motion | estimated CAT parameters',font=font,fill=(255,197,84))
+                push_only=result['cat_scoop'].get('penetration_only',False)
+                title='CAT STRAIGHT PUSH | CYLINDERS HELD' if push_only else 'CAT SCOOP | '+result['cat_scoop']['mode'].upper()
+                if result.get('run_status',{}).get('status')=='incomplete':title+=' | PARTIAL: TIME BUDGET'
+                draw.text((15,10),title+' | SOIL INCOMPLETE'+(' | CLOSURE FAILED' if closure_failed else ''),font=large,fill='white')
+                draw.text((15,38),'Recorded finite-force dynamics 1x | estimated CAT parameters'+(' | native birth guard ON' if result.get('birth_contact_guard') else ''),font=font,fill=(255,197,84))
                 cyl=control['cylinder_m']
-                lines=[f't={row[0]:.2f} s | {control["phase"]}',f'Bucket: {l["bucket_retained_mass_kg"]:.1f} kg',f'Full-run peak: {result["max_bucket_mass_kg"]:.1f} kg',f'Active grains: {int(row[13])}',f'Field: {l["fluidized_mass_kg"]:.1f} kg',f'Balance: {l["mass_residual_kg"]:.1e} kg','',f'Lift: {np.mean(cyl[:2]):+.3f} m',f'Curl: {np.mean(cyl[2:]):+.3f} m',f'Boom force: {control["filtered_boom_force_N"]/1000:.1f} kN',f'Depth: {control["penetration_m"]:.2f} m',f'Ground gap: {control["ground_clearance_m"]:.3f} m',f'Min gap: {result["cat_scoop"]["min_ground_clearance_m"]:.3f} m',f'Closure: {control["equality_residual_m"]*1000:.2f} mm',f'Peak: {result["cat_scoop"]["peak_equality_residual_m"]*1000:.2f} mm '+('FAIL' if closure_failed else 'screen pass'),'', 'Green: geometric occupancy','Gravel reference, NOT sand','No aggregate failure law','No soil accuracy claim','Vehicle self-contact OFF','Not accepted full M2']
+                lines=[f't={row[0]:.2f} s | {control["phase"]}',f'Bucket: {l["bucket_retained_mass_kg"]:.1f} kg',f'Full-run peak: {result["max_bucket_mass_kg"]:.1f} kg',f'Active grains: {int(row[13])}',f'Field: {l["fluidized_mass_kg"]:.1f} kg',f'Balance: {l["mass_residual_kg"]:.1e} kg','',f'Lift: {np.mean(cyl[:2]):+.3f} m',f'Curl: {np.mean(cyl[2:]):+.3f} m',f'Boom force: {control["filtered_boom_force_N"]/1000:.1f} kN',f'Floor/grain: {np.linalg.norm(row[10:13])/1000:.1f}/{np.linalg.norm(row[7:10])/1000:.1f} kN',f'Depth: {control["penetration_m"]:.2f} m',f'Ground gap: {control["ground_clearance_m"]:.3f} m',f'Min gap: {result["cat_scoop"]["min_ground_clearance_m"]:.3f} m',f'Closure: {control["equality_residual_m"]*1000:.2f} mm',f'Peak: {result["cat_scoop"]["peak_equality_residual_m"]*1000:.2f} mm '+('FAIL' if closure_failed else 'screen pass'), 'Green: geometric occupancy','Gravel reference, NOT sand','No aggregate failure law','No soil accuracy claim','Vehicle self-contact OFF','Not accepted full M2']
             for k,text in enumerate(lines):draw.text((970,90+26*k),text,font=font,fill=(221,228,235))
             if cat_control is not None:
                 detail=mujoco.MjvCamera();detail.lookat[:]=d.xpos[bucket]+[.3,0,0];detail.distance=4.;detail.azimuth=125;detail.elevation=-25

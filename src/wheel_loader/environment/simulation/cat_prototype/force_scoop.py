@@ -43,6 +43,10 @@ class CatScoopMotion:
         self.vehicle=ManualVehicle(m,data=d,vehicle_nv=vehicle_nv)
         from .vehicle import strokes
         self.attack=strokes(.39,-.8)[0];self.carry=strokes(-.2,-1.15)[0]
+        self.penetration_only=bool(options.get('penetration_only',False))
+        self.max_drive=bool(options.get('max_drive',False))
+        if self.max_drive and not self.penetration_only:raise ValueError('Max-drive response is restricted to penetration probes')
+        if self.penetration_only and options.get('mode')!='straight':raise ValueError('Penetration-only probe requires straight mode')
         self.settings=ScoopSettings(**options.get('settings',{}))
         self.controller=ForceScoop(options.get('mode','feedback'),self.attack,self.carry,self.settings)
         self.bucket=self.vehicle.bucket;self.initial_height=bank.height.copy()
@@ -81,6 +85,8 @@ class CatScoopMotion:
             force=float(d.actuator_force[v.acts[:2]].mean())
             speed,goal,rates=self.controller.step(t,.01,force_N=force,edge_x=edge[0],depth=depth,
                 contact=contact,clear=bank_clearance>.03,measured=measured,rear_x=float(d.xpos[v.rear,0]))
+            if self.penetration_only and self.controller.phase=='breakout':
+                speed=0.;goal=self.attack.copy();rates=np.zeros(2)
             v.targets.speed_m_s=speed;v.targets.articulation_rad=0.
             v.targets.lift_m=float(goal[0]);v.targets.curl_m=float(goal[1]);v.gravity_feed()
             # Native force*joint velocity, before the current command update.
@@ -101,6 +107,10 @@ class CatScoopMotion:
                 penetration_m=depth,ground_clearance_m=ground,original_bank_clearance_m=bank_clearance,
                 equality_residual_m=float(np.max(abs(d.efc_pos[:d.nefc][equality]))),rear_tilt_rad=tilt))
         v.apply()
+        if self.max_drive and self.controller.phase=='dig':
+            # Probe only: reach the SAME existing torque ceiling at low wheel
+            # speed. Keep the 0.25 m/s governor; no higher actuator rating.
+            d.ctrl[v.wheel_act]=np.clip(35000*(v.targets.speed_m_s/.807-d.qvel[v.wheel_v]),-7000,7000)
 
     def save(self,folder):
         from pathlib import Path
@@ -108,7 +118,7 @@ class CatScoopMotion:
         np.savez_compressed(folder/'initial_vehicle_state.npz',qpos=self.start_qpos,qvel=self.start_qvel)
         (folder/'scoop_control.json').write_text(json.dumps(self.records,indent=2)+'\n')
         c=self.controller
-        result=dict(mode=c.mode,settings=asdict(self.settings),attack_cylinder_m=self.attack.tolist(),
+        result=dict(mode=c.mode,penetration_only=self.penetration_only,max_drive=self.max_drive,settings=asdict(self.settings),attack_cylinder_m=self.attack.tolist(),
             carry_cylinder_m=self.carry.tolist(),events=c.events,final_phase=c.phase,failure=c.failure,
             max_penetration_m=c.max_depth,wedge_unsupported_samples=self.wedge_skipped,
             signed_actuator_work_J=self.work.tolist(),actuator_names=[mujoco.mj_id2name(self.m,mujoco.mjtObj.mjOBJ_ACTUATOR,k) for k in range(self.m.nu)],

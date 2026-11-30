@@ -1,0 +1,75 @@
+{
+  "saved_partial": {
+    "max_drive": true,
+    "scope": "Uncalibrated prototype limit test, not real CAT digging capacity",
+    "run_status": {
+      "status": "incomplete",
+      "wall_budget_s": 300.0,
+      "stop_reason": "numerical wall-time budget"
+    },
+    "stop_reason": "numerical wall-time budget",
+    "duration_s": 11.15,
+    "max_forward_penetration_m": 1.230962629834507,
+    "edge_start_xyz": [
+      0.34999999999999987,
+      6.462348535570529e-27,
+      0.06338696727673201
+    ],
+    "edge_end_xyz": [
+      2.1566185892498835,
+      -8.534716213496184e-06,
+      0.01490157491654591
+    ],
+    "rear_travel_m": 1.8473156217302997,
+    "last_two_second_mean_forward_speed_m_s": 0.09776093959841758,
+    "peak_wheel_torque_Nm": 7000.0,
+    "wheel_torque_limit_Nm": 7000.0,
+    "peak_absolute_wheel_slip_speed_m_s": 0.14383392132433684,
+    "peak_lift_cylinder_N": 113797.729986139,
+    "peak_partial_reaction_N": 320737.65002503386,
+    "final_bucket_kg": 21.52434979470716,
+    "peak_bucket_kg": 21.52434979470716,
+    "max_live_particles": 384,
+    "particle_capacity": 384,
+    "max_mass_error_kg": 2.6921043172478676e-10,
+    "peak_closure_m": 0.001390899625574038,
+    "min_ground_gap_m": -0.003939813359437834,
+    "max_rear_tilt_deg": 0.7153321759720794,
+    "birth_guard": {
+      "attempts": 5016,
+      "rejected": 4162,
+      "max_rejected_overlap_m": 0.032817884614457817,
+      "policy": "Reject penetrating native contacts; retain mass in residual field; no particle relocation"
+    },
+    "attack_targets_held": true,
+    "requested_cylinder_speed_zero": true,
+    "no_aggregate_soil_resistance": true,
+    "physical_validation": false,
+    "contact_component_residual_N": 4.1159031748919956e-11,
+    "peak_grain_reaction_N": 26493.34598952044,
+    "peak_floor_reaction_N": 320176.8396205671,
+    "peak_grain_opposing_x_N": 18344.894050414365,
+    "peak_floor_opposing_x_N": 206018.19645410226,
+    "final_fluidized_kg": 682.245674086222,
+    "partial_reaction_includes_aggregate_stress": false
+  },
+  "long_attempts": [
+    {
+      "mode": "standard",
+      "status": "incomplete",
+      "reason": "900 s outer numerical guard; no replay states saved",
+      "last_logged_simulated_time_s": 15.0,
+      "last_logged_penetration_m": null,
+      "physical_stall_established": false
+    },
+    {
+      "mode": "max-drive",
+      "status": "incomplete",
+      "reason": "900 s outer numerical guard; no replay states saved",
+      "last_logged_simulated_time_s": 15.0,
+      "last_logged_penetration_m": 1.472,
+      "physical_stall_established": false
+    }
+  ],
+  "maximum_physical_penetration_established": false
+}

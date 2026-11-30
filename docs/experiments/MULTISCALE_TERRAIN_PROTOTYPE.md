@@ -63,3 +63,7 @@ python -m pytest tests/unit/test_multiscale_terrain.py tests/test_multiscale_fix
 ```
 
 The evaluator writes `comparison.json` and scientific plots. Each run writes `result.json`, `accounting.json`, `motion.npz`, model snapshots and, for buckets, `mouth_events.json`. Final voxel/compaction state and conversion sinks are saved in `terrain_final.npz` and `conversion_events.json`. Rendering shows actual recorded states and a separately labelled fluid mass map. Videos clearly mark the force gate incomplete. Outputs use ignored directories; no asset redistribution is implied.
+
+## Subsequent placement diagnosis
+
+The historical payload above predates native-contact birth validation. [Contact diagnosis](GRANULAR_CONTACT_DIAGNOSIS.md) found penetrating births despite positive vertical clearance. An opt-in native collision guard rejects those placements without withdrawing mass. The matched fixed-path guarded case retains zero payload; do not treat the historical filling result as an accepted baseline.

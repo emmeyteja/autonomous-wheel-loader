@@ -200,7 +200,7 @@ Then, from the repository root (set `PYTHONPATH=src`):
 "${ISAAC_SIM_PYTHON}" scripts/run_physx_backend_benchmark.py --usd outputs/wa320/mechanical_correction/release_nominal/wa320_newton.usda --lab-site-packages .venv/lib/python3.12/site-packages --output outputs/wa320/backend_benchmark/physx
 ```
 
-Run the last command once more with output `outputs/wa320/backend_benchmark/physx_repeat`.
+Set `ISAAC_SIM_PYTHON` to the Python executable of the separate full Isaac Sim environment. Run the last command once more with output `outputs/wa320/backend_benchmark/physx_repeat`.
 Isaac Sim requires an already accepted NVIDIA EULA. Environment paths above refer
 to this project's existing isolated installations; equivalent installations may be supplied.
 

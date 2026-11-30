@@ -33,3 +33,19 @@ def test_combined_scene_collision_filters_keep_bank_off_bucket_and_floor_off_gra
     assert not compatible(m.geom_contype[floor],m.geom_conaffinity[floor],4,15)
     assert compatible(m.geom_contype[bank],m.geom_conaffinity[bank],4,15)
     assert compatible(m.geom_contype[bucket],m.geom_conaffinity[bucket],4,15)
+
+
+def test_wall_budget_saves_partial_probe_without_claiming_completion(tmp_path,monkeypatch):
+    import wheel_loader.environment.simulation.multiscale_terrain as terrain
+    clock=iter([10.,12.,13.])
+    with monkeypatch.context() as patch:
+        patch.setattr(terrain.time,'monotonic',lambda:next(clock,13.))
+        r=terrain.run(tmp_path/'partial',cell=.2,capacity=1,duration=.02,
+            diagnostics=dict(conservative_field=True,run_wall_limit_s=1.,
+                cat_controller=dict(mode='straight',penetration_only=True)))
+    assert r['run_status']['status']=='incomplete'
+    assert not r['cat_scoop']['complete']
+    assert (tmp_path/'partial/result.json').exists()
+    with np.load(tmp_path/'partial/motion.npz') as a:
+        assert len(a['qpos'])==1
+        assert a['rows'][-1,0]==r['duration_s']

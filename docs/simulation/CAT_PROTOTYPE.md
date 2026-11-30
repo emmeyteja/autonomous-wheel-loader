@@ -52,3 +52,5 @@ The separate material-column analyzer takes a directory containing existing `gra
 
 - Separate opt-in [controller comparison](../experiments/CAT_FORCE_SCOOP.md) reuses the existing continuum bank, conservative residual field and active particles with the complete CAT linkage. Commands are bounded wheel torques and cylinder forces; bucket angle is passive.
 - This experimental connection does not change the full-DEM controller or promote material validation/M2 acceptance. See [Aoshima video observations](../experiments/AOSHIMA_VIDEO_OBSERVATIONS.md) for observed actions, tonnes and scale limitations.
+
+- [Contact and particle-birth diagnosis](../experiments/GRANULAR_CONTACT_DIAGNOSIS.md): native overlap guard is separately selectable. Historical controller results remain reproducible with the old policy; they are not validated soil mechanics.

@@ -90,6 +90,9 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
     conservative=bool(options.get('conservative_field'))
     if conservative:options={**options,'conserve_activation_momentum':True}
     cat_options=options.get('cat_controller')
+    wall_budget=options.get('run_wall_limit_s')
+    if wall_budget is not None and (cat_options is None or not np.isfinite(wall_budget) or wall_budget<=0):raise ValueError('Wall budget requires a positive CAT diagnostic limit')
+    wall_budget_exhausted=False
     if cat_options is not None and (kind!='bucket' or validation is not None or options.get('path')):raise ValueError('CAT scoop requires bucket with free physical actuation')
     dt=.002;cadence=5;bank=create_bank(cell,material)
     if validation is not None or options.get("common_bank"):
@@ -158,7 +161,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
             d.qfrc_applied[zv]=tool_mass*9.81
         else:
             cat_motion.apply(t)
-            if step%500==0:print(f'CAT t={t:.1f}s phase={cat_motion.controller.phase} particles={live.sum()}',flush=True)
+            if step%500==0:print(f'CAT t={t:.1f}s phase={cat_motion.controller.phase} depth={cat_motion.records[-1]["penetration_m"]:.3f}m particles={live.sum()}',flush=True)
         if audit is not None:audit.prescribe(t,penetration,kind)
         if transition is not None:transition.prescribe(t)
 
@@ -311,7 +314,9 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
         if audit is not None and step%cadence!=0:
             audit.observe(t,wedge,live,inside,initial_height,ledger)
         maxwarnings=np.maximum(maxwarnings,[w.number for w in d.warning])
-        if cat_motion is not None and cat_motion.controller.phase=='done':break
+        if wall_budget is not None and step%cadence==0 and time.monotonic()-start>=wall_budget:
+            wall_budget_exhausted=True;break
+        if cat_motion is not None and (cat_motion.controller.phase=='done' or (cat_motion.penetration_only and cat_motion.controller.phase=='breakout')):break
         if step<round(duration/dt):
             if audit is not None:audit.project(wedge,live)
             mujoco.mj_step(m,d)
@@ -340,6 +345,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
     if audit is not None:
         result['validation']=audit.save(output)
         result['limitations'][1]='Weight-supported aggregate Mohr-Coulomb projection enabled only when requested. No solved confinement/stress or dilatant volume flow; native particle-bank tangential friction disabled in validation mode to avoid counting bank shear twice. Tool reaction remains resolved-contact only.'
+    if wall_budget is not None:result['run_status']=dict(status='incomplete' if wall_budget_exhausted else 'completed',wall_budget_s=wall_budget,stop_reason='numerical wall-time budget' if wall_budget_exhausted else 'controller/duration bound')
     if birth_guard is not None:result['birth_contact_guard']=birth_guard.summary()
     if cat_motion is not None:
         result['cat_scoop']=cat_motion.save(output)
