@@ -154,7 +154,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
             if kind!='static' and edge[2]<surface[0]-1e-5:
                 wedge=FailureWedge(tuple(edge),tool['width'],tool['separation'],slope,bank.material.internal_friction_deg)
                 before=transition.begin(live) if transition else None
-                added=bank.activate(wedge)
+                added=bank.activate(wedge,conserve_momentum=options.get("conserve_activation_momentum",False))
                 activated_total+=added
                 if transition:transition.end("bank_to_fluid",before,live,transferred_mass_kg=added)
             inside=np.zeros(capacity,bool)

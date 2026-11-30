@@ -117,7 +117,7 @@ class ContinuumBank:
         a=px-ix;b=py-iy;h=self.height if height is None else height
         return (1-b)*((1-a)*h[iy,ix]+a*h[iy,ix+1])+b*((1-a)*h[iy+1,ix]+a*h[iy+1,ix+1])
 
-    def activate(self,wedge):
+    def activate(self,wedge,*,conserve_momentum=False):
         if wedge.width_m<=0:raise ValueError('Positive wedge width required')
         edge=np.asarray(wedge.edge_xyz)
         if edge[2]>=float(self.surface(edge[:2])) or edge[2]<0:return 0.
@@ -141,6 +141,13 @@ class ContinuumBank:
         zlo=self.z[:,None,None]-self.dz/2;zhi=zlo+self.dz
         thickness=np.maximum(0,np.minimum(zhi,old)-np.maximum(zlo,new))
         added=thickness*self.area*self.material.bulk_density_kg_m3*self.compaction
+        # Optional correction: new bank mass is stationary. Mix momentum rather
+        # than assigning existing voxel velocity to all newly liberated mass.
+        # Legacy behavior remains the default for exact baseline reproduction.
+        if conserve_momentum:
+            total_mass=self.fluid+added
+            ratio=np.divide(self.fluid,total_mass,out=np.zeros_like(total_mass),where=total_mass>0)
+            self.fluid_velocity*=ratio[...,None]
         self.mass-=removed;self.fluid+=added
         if not np.isclose(added.sum(),removed.sum(),rtol=1e-11,atol=1e-9):
             raise AssertionError('Activation voxel transfer lost mass')
