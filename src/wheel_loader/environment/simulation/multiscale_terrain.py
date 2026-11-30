@@ -78,15 +78,17 @@ def build_scene(bank,kind,diameter,capacity,dt):
     return m,root,dict(rotation=rotation,lip=lip,origin=origin,width=width,polygon=polygon,halfwidth=halfwidth,separation=separation)
 
 
-def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penetration=1.2,material=None,validation=None):
+def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penetration=1.2,material=None,validation=None,diagnostics=None):
     import mujoco
     from scipy.spatial import cKDTree
     from wheel_loader.evaluation.material_accounting import inside_bucket,AcquisitionFunnel
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     if kind not in {'blade','bucket','static'} or cell<=0 or diameter<=0 or capacity<0 or duration<=0 or penetration<=0:
         raise ValueError('Invalid multiscale fixture configuration')
+    if validation is not None and diagnostics is not None:raise ValueError("Separate strength and transition experiments")
+    options=diagnostics or {}
     dt=.002;cadence=5;bank=create_bank(cell,material)
-    if validation is not None:
+    if validation is not None or options.get("common_bank"):
         from .multiscale_validation import controlled_bank
         bank=controlled_bank(cell,material)
     initial_height=bank.height.copy()
@@ -118,11 +120,17 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
             for x in np.arange(.8,4.4,spacing):
                 candidates.append([x+(j%2+k%2)*spacing/2,y+(k%2)*spacing*np.sqrt(3)/6,z])
     candidates=np.asarray(candidates)
+    candidates[:,0]+=options.get("birth_phase",0.)*spacing
     activated_total=0.;max_fluid_fraction=0.;max_residual=0.;max_inside=0.
     audit=None
     if validation is not None:
         from .multiscale_validation import ValidationAudit
         audit=ValidationAudit(bank,m,d,tool,toolbody,tool_geoms,bodies,geoms,q,v,dt,validation)
+
+    transition=None
+    if diagnostics is not None:
+        from .multiscale_transition_audit import TransitionAudit
+        transition=TransitionAudit(bank,m,d,toolbody,tool_geoms,bodies,geoms,q,v,options)
 
     for step in range(round(duration/dt)+1):
         t=step*dt
@@ -131,6 +139,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
         d.ctrl[0]=0. if kind=='static' else penetration*smooth;d.ctrl[1]=0.
         d.qfrc_applied[:]=0;d.qfrc_applied[zv]=tool_mass*9.81
         if audit is not None:audit.prescribe(t,penetration,kind)
+        if transition is not None:transition.prescribe(t)
 
         if bank.height.max()>3.:raise RuntimeError('Height-field capacity exceeded; no material discarded')
         m.hfield_data[:]=bank.height.ravel()/3.
@@ -144,7 +153,10 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
             wedge=None
             if kind!='static' and edge[2]<surface[0]-1e-5:
                 wedge=FailureWedge(tuple(edge),tool['width'],tool['separation'],slope,bank.material.internal_friction_deg)
-                activated_total+=bank.activate(wedge)
+                before=transition.begin(live) if transition else None
+                added=bank.activate(wedge)
+                activated_total+=added
+                if transition:transition.end("bank_to_fluid",before,live,transferred_mass_kg=added)
             inside=np.zeros(capacity,bool)
             if kind=='bucket' and live.any():
                 bodypose=d.xpos[toolbody];local=(d.xpos[bodies[live]]-bodypose)@tool['rotation']
@@ -155,15 +167,19 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
             outside=np.ones(capacity,bool) if wedge is None else ~wedge.contains(xyz)
             slow=np.linalg.norm(linear,axis=1)<.025
             dwell=np.where(live&outside&slow&~inside,dwell+dt*cadence,0.)
-            for i in np.flatnonzero(live&(dwell>=.3)):
+            for i in np.flatnonzero(live&(dwell>=.3)&bool(options.get("particle_return",True))):
+                before=transition.begin(live) if transition else None
                 if bank.deposit(xyz[i],particle_mass[i],linear[i],r):
                     live[i]=False;deposited+=1;m.geom_contype[geoms[i]]=0;m.geom_conaffinity[geoms[i]]=0;m.body_gravcomp[bodies[i]]=1;m.body_contype[bodies[i]]=0;m.body_conaffinity[bodies[i]]=0
                     d.qpos[q[i]:q[i]+7]=initial_pool[q[i]:q[i]+7];d.qvel[v[i]:v[i]+6]=0
+                    if transition:transition.end("particle_to_bank",before,live)
             # Account escaped active bodies explicitly; no silent deletion.
             _,_,_,valid=bank.indices(xyz)
             for i in np.flatnonzero(live&~valid):
+                before=transition.begin(live) if transition else None
                 bank.exited_mass+=particle_mass[i];live[i]=False;m.geom_contype[geoms[i]]=0;m.geom_conaffinity[geoms[i]]=0;m.body_gravcomp[bodies[i]]=1;m.body_contype[bodies[i]]=0;m.body_conaffinity[bodies[i]]=0
                 d.qpos[q[i]:q[i]+7]=initial_pool[q[i]:q[i]+7];d.qvel[v[i]:v[i]+6]=0
+                if transition:transition.end("particle_boundary_exit",before,live)
             # Eulerian residual advection by nearest resolved particle velocity.
             voxels=np.argwhere(bank.fluid>1e-12);u=np.zeros(bank.fluid.shape+(3,))
             if len(voxels):
@@ -178,7 +194,9 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                 # The heightfield supports fluid. No below-ground boundary sink.
                 floor=bank.surface(centres[:,:2]);fluid_u[:,2]=np.maximum(fluid_u[:,2],-(np.maximum(centres[:,2]-floor-bank.dz/2,0))/(dt*cadence))
                 u[tuple(voxels.T)]=fluid_u
-            bank.advect_fluid(u,dt*cadence,wedge)
+            before=transition.begin(live) if transition else None
+            bank.advect_fluid(u,dt*cadence,wedge,transport=options.get("fluid_transport",True),return_to_bank=options.get("fluid_return",True))
+            if transition:transition.end("fluid_transport_and_return",before,live)
             if wedge is not None and np.any(~live):
                 mask=wedge.contains(candidates)&(candidates[:,2]-r>bank.surface(candidates[:,:2])+.002)
                 # Stay within the former bank envelope and strictly ahead of the
@@ -190,12 +208,14 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                     if not len(pool):break
                     if occupied and np.min(np.linalg.norm(np.asarray(occupied)-point,axis=1))<diameter*1.001:continue
                     i=pool[0]
+                    before=transition.begin(live) if transition else None
                     if not bank.withdraw_fluid(point,particle_mass[i],r):continue
                     d.qpos[q[i]:q[i]+7]=[*point,1,0,0,0];d.qvel[v[i]:v[i]+6]=0
-                    d.qvel[v[i]:v[i]+3]=bank.last_transfer_velocity
+                    d.qvel[v[i]:v[i]+3]=0. if options.get("zero_birth_velocity") else bank.last_transfer_velocity
                     generation[i]+=1;newborn[i]=True
                     m.geom_contype[geoms[i]]=4;m.geom_conaffinity[geoms[i]]=7;m.body_gravcomp[bodies[i]]=0;m.body_contype[bodies[i]]=4;m.body_conaffinity[bodies[i]]=7
                     live[i]=True;ever_inside[i]=False;dwell[i]=0;pool=pool[1:];occupied.append(point.tolist());spawned+=1
+                    if transition:transition.birth(before,live,i,point,particle_mass[i])
             m.hfield_data[:]=bank.height.ravel()/3.
             mujoco.mj_forward(m,d)
             # Contact wrench on tool from native resolved particle/bank contacts.
@@ -230,6 +250,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                 for i in np.flatnonzero(live&inside&funnel.entered):verified_acquired.add((int(i),int(generation[i])))
             ledger=bank.accounting(particle_mass[live],inside[live],ever_inside[live]&~inside[live])
             if audit is not None:audit.observe(t,wedge,live,inside,initial_height,ledger)
+            if transition:transition.observe(t,live,inside,edge,ledger,activated_total)
 
             max_residual=max(max_residual,abs(ledger['mass_residual_kg']));max_inside=max(max_inside,ledger['bucket_retained_mass_kg'])
             fluid_fraction=ledger['fluidized_mass_kg']/max(activated_total,1e-12);max_fluid_fraction=max(max_fluid_fraction,fluid_fraction)
@@ -266,6 +287,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
     if audit is not None:
         result['validation']=audit.save(output)
         result['limitations'][1]='Weight-supported aggregate Mohr-Coulomb projection enabled only when requested. No solved confinement/stress or dilatant volume flow; native particle-bank tangential friction disabled in validation mode to avoid counting bank shear twice. Tool reaction remains resolved-contact only.'
+    if transition is not None:result['transition_audit']=transition.save(output)
     np.savez_compressed(output/'motion.npz',rows=rows,qpos=states,qvel=velocities,height=heights,fluid_column_mass=fluids,active=masks,wedge=wedges,x=bank.x,y=bank.y,initial_height=initial_height)
     np.savez_compressed(output/'terrain_final.npz',resting_mass=bank.mass,fluid_mass=bank.fluid,fluid_velocity=bank.fluid_velocity,compaction=bank.compaction,occupancy=bank.occupancy(),x=bank.x,y=bank.y,z=bank.z)
     (output/'conversion_events.json').write_text(json.dumps({'events':bank.transfer_log,'deposited_momentum_kg_m_s':bank.deposited_momentum.tolist(),'deposited_kinetic_energy_J':bank.deposited_kinetic_energy},indent=2)+'\n')

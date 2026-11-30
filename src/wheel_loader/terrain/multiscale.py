@@ -175,11 +175,13 @@ class ContinuumBank:
         self.deposited_kinetic_energy+=.5*mass*float(velocity@velocity)
         self.transfer_log.append(('particle_to_bank',float(mass)));return True
 
-    def advect_fluid(self,velocity,dt,wedge=None):
+    def advect_fluid(self,velocity,dt,wedge=None,*,transport=True,return_to_bank=True):
         """Positive donor-cell mass transport with open accounted boundaries.
 
         Velocity is a coarse-grained particle field. Unsupported fluid falls
         toward the bank. Fluid inertia/back-reaction is NOT modeled here.
+        Diagnostic switches can disable mass transport or bank return separately;
+        a zero-flux reservoir still holds mass and receives assigned velocity.
         """
         if dt<=0 or not np.isfinite(dt):raise ValueError('Positive finite timestep required')
         u=np.asarray(velocity,float)
@@ -187,7 +189,7 @@ class ContinuumBank:
         # CFL subcycling: at most 0.4 cell travel per directional substep.
         sizes=np.array([self.dx,self.dy,self.dz]);n=max(1,int(np.ceil(np.max(abs(u)/sizes)*dt/.4)))
         if n>500:raise RuntimeError('Fluid transport CFL overflow')
-        for _ in range(n):
+        for _ in range(n if transport else 0):
             for comp,axis,spacing in [(0,2,self.dx),(1,1,self.dy),(2,0,self.dz)]:
                 for sign in [-1,1]:
                     rate=np.maximum(sign*u[...,comp],0)*dt/n/spacing
@@ -200,7 +202,7 @@ class ContinuumBank:
         zz,yy,xx=np.meshgrid(self.z,self.y,self.x,indexing='ij');points=np.stack([xx,yy,zz],-1)
         outside=np.ones(self.fluid.shape,bool) if wedge is None else ~wedge.contains(points+np.array([0,0,self.dz/2]))
         arrival=zz<=self.height[None,:,:]+self.dz
-        deposit=np.where(outside&arrival,self.fluid,0.)
+        deposit=np.where(outside&arrival,self.fluid,0.) if return_to_bank else np.zeros_like(self.fluid)
         self.deposited_momentum+=(deposit[...,None]*u).sum(axis=(0,1,2))
         self.deposited_kinetic_energy+=.5*float((deposit*np.sum(u*u,axis=-1)).sum())
         self.fluid-=deposit;self.mass+=deposit.sum(0)

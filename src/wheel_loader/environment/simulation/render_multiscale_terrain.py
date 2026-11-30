@@ -12,6 +12,7 @@ def render(folder):
     folder=Path(folder)
     with np.load(folder/'motion.npz') as archive:a={k:archive[k] for k in archive.files}
     result=json.loads((folder/'result.json').read_text());ledger=json.loads((folder/'accounting.json').read_text())
+    transition_audit=(folder/'transition_summary.json').exists()
     force_audit=json.loads((folder/'force_audit.json').read_text()) if (folder/'force_audit.json').exists() else None
     m=mujoco.MjModel.from_binary_path(str(folder/'compiled_model.mjb'));d=mujoco.MjData(m)
     m.vis.headlight.ambient[:]=[.6,.6,.6];m.vis.headlight.diffuse[:]=[.5,.5,.5]
@@ -54,7 +55,7 @@ def render(folder):
                 line([end,y-width/2,ze],[end,y+width/2,ze])
             frame=Image.new('RGB',(1280,720),(18,23,30));frame.paste(Image.fromarray(r.render()),(0,0));draw=ImageDraw.Draw(frame)
             draw.rectangle((0,0,1280,65),fill=(18,23,30))
-            draw.text((15,10),'MULTISCALE TERRAIN | RESEARCH PROTOTYPE | FORCE GATE INCOMPLETE',font=large,fill='white')
+            draw.text((15,10),'TRANSITION AUDIT | FORCE INCOMPLETE | ENERGY / CONVERGENCE FAILED' if transition_audit else 'MULTISCALE TERRAIN | RESEARCH PROTOTYPE | FORCE GATE INCOMPLETE',font=large,fill='white')
             draw.text((15,38),'Recorded physics replay 1x | bank starts with ZERO particles | green: geometric bucket occupancy',font=font,fill=(255,197,84))
             l=ledger[i]
             lines=[f'{result["case"].upper()} | t={row[0]:.2f} s',f'Cell: {result["cell_m"]:.2f} m',f'Particle d: {result["particle_diameter_m"]:.2f} m',f'Active slots: {int(row[13])}','',
