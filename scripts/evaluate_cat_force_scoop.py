@@ -51,6 +51,9 @@ def analyze(root):
             final_spilled_exited_kg=r['final_accounting']['spilled_exited_mass_kg'],
             reverse_mouth_exit_events=len(reverse_exits),
             reverse_spill_unique_generation_mass_kg=sum({(e['id'],e['generation']):e['mass_kg'] for e in reverse_exits}.values()),
+            contact_component_residual_N=float(np.linalg.norm(m['rows'][:,4:7]-m['rows'][:,7:10]-m['rows'][:,10:13],axis=1).max()),
+            peak_grain_reaction_N=float(np.linalg.norm(m['rows'][:,7:10],axis=1).max()),
+            peak_floor_reaction_N=float(np.linalg.norm(m['rows'][:,10:13],axis=1).max()),
             max_mass_error_kg=r['max_mass_residual_kg'],peak_reaction_N=r['peak_resolved_reaction_N'],
             max_penetration_m=c['max_penetration_m'],peak_cylinder_force_N=float(abs(effort[:,cylidx]).max()),
             max_wheel_torque_Nm=float(abs(effort[:,wheelidx]).max()),signed_mechanical_work_J=float(sum(c['signed_actuator_work_J'])),absolute_mechanical_work_J=work_abs,
@@ -74,7 +77,7 @@ def analyze(root):
     same_initial=all(np.array_equal(initial[0]['qpos'],v['qpos']) and np.array_equal(initial[0]['qvel'],v['qvel']) for v in initial[1:])
     a=np.load(root/'feedback_a2/motion.npz');b=np.load(root/'feedback_a2_repeat/motion.npz')
     repeat=all(np.array_equal(a[k],b[k],equal_nan=True) for k in a.files)
-    for ax,(x,y) in zip(axes.flat,[('World X / m','Cutting edge Z / m'),('Time / s','Geometric bucket occupancy / kg'),('Time / s','Mean lift actuator force / kN'),('Time / s','Lift cylinder / m'),('Time / s','Curl cylinder / m'),('Time / s','Partial contact reaction / kN')]):
+    for ax,(x,y) in zip(axes.flat,[('World X / m','Cutting edge Z / m'),('Time / s','Geometric bucket occupancy / kg'),('Time / s','Mean lift actuator force / kN'),('Time / s','Lift cylinder / m'),('Time / s','Curl cylinder / m'),('Time / s','Resolved bucket contacts incl. floor / kN')]):
         ax.set(xlabel=x,ylabel=y);ax.grid(alpha=.2);ax.legend(fontsize=8)
     fig.suptitle('CAT physical-cylinder scoop comparisons — soil mechanics UNVALIDATED');fig.tight_layout();fig.savefig(root/'comparison.png',dpi=150);plt.close(fig)
     result=dict(initial_states_bitwise_identical=same_initial,feedback_repeat_bitwise_identical=repeat,cases=results,
