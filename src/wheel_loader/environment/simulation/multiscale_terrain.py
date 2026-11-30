@@ -89,12 +89,17 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
     options=diagnostics or {}
     conservative=bool(options.get('conservative_field'))
     if conservative:options={**options,'conserve_activation_momentum':True}
+    cat_options=options.get('cat_controller')
+    if cat_options is not None and (kind!='bucket' or validation is not None or options.get('path')):raise ValueError('CAT scoop requires bucket with free physical actuation')
     dt=.002;cadence=5;bank=create_bank(cell,material)
     if validation is not None or options.get("common_bank"):
         from .multiscale_validation import controlled_bank
         bank=controlled_bank(cell,material)
     initial_height=bank.height.copy()
     m,xml,tool=build_scene(bank,'blade' if kind=='static' else kind,diameter,capacity,dt)
+    if cat_options is not None:
+        from .cat_prototype.force_scoop import attach_vehicle
+        m,xml,tool=attach_vehicle(xml,tool)
     if validation is not None:
         from .multiscale_validation import configure_bank_interface
         configure_bank_interface(m,xml)
@@ -108,10 +113,15 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
     particle_mass=m.body_mass[bodies].copy();expected=4/3*np.pi*r**3*bank.material.solid_density_kg_m3
     assert np.allclose(particle_mass,expected)
     funnel=AcquisitionFunnel(particle_mass,{'bucket':{'profile':tool['polygon']},'vehicle':{'bucket_width':tool['width']}}) if kind=='bucket' and capacity else None
-    toolbody=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,'tool')
+    toolbody=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_BODY,'bucket' if cat_options is not None else 'tool')
     tool_bodies=np.array([b for b in range(1,m.nbody) if b not in set(bodies)])
-    tool_geoms=set(np.flatnonzero(np.isin(m.geom_bodyid,tool_bodies)))
-    tool_mass=float(m.body_mass[tool_bodies].sum());jz=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_JOINT,'tool_z');zv=m.jnt_dofadr[jz]
+    tool_geoms=set(np.flatnonzero(m.geom_bodyid==toolbody) if cat_options is not None else np.flatnonzero(np.isin(m.geom_bodyid,tool_bodies)))
+    tool_mass=float(m.body_mass[tool_bodies].sum());zv=m.jnt_dofadr[m.joint('tool_z').id] if cat_options is None else None
+    cat_motion=None
+    if cat_options is not None:
+        from .cat_prototype.force_scoop import CatScoopMotion
+        m.hfield_data[:]=bank.height.ravel()/3.
+        cat_motion=CatScoopMotion(m,d,tool,bank,int(v[0]),cat_options)
     initial_pool=d.qpos.copy();rows=[];states=[];velocities=[];heights=[];fluids=[];masks=[];ledgers=[];wedges=[]
     maxwarnings=np.zeros(len(d.warning),int);spawned=deposited=0;force=np.zeros(6);start=time.monotonic();wedge=None
     # A fixed global HCP candidate lattice; particles are born at rest where
@@ -138,14 +148,20 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
         t=step*dt
         # Smooth straight penetration only: no curl, lift or full scoop controller.
         progress=np.clip((t-.5)/3.,0,1);smooth=progress*progress*(3-2*progress)
-        d.ctrl[0]=0. if kind=='static' else penetration*smooth;d.ctrl[1]=0.
-        d.qfrc_applied[:]=0;d.qfrc_applied[zv]=tool_mass*9.81
+        d.qfrc_applied[:]=0
+        if cat_motion is None:
+            d.ctrl[0]=0. if kind=='static' else penetration*smooth;d.ctrl[1]=0.
+            d.qfrc_applied[zv]=tool_mass*9.81
+        else:
+            cat_motion.apply(t)
+            if step%500==0:print(f'CAT t={t:.1f}s phase={cat_motion.controller.phase} particles={live.sum()}',flush=True)
         if audit is not None:audit.prescribe(t,penetration,kind)
         if transition is not None:transition.prescribe(t)
 
         if bank.height.max()>3.:raise RuntimeError('Height-field capacity exceeded; no material discarded')
         m.hfield_data[:]=bank.height.ravel()/3.
         mujoco.mj_forward(m,d)
+        if cat_motion is not None:tool['rotation']=d.xmat[toolbody].reshape(3,3).copy()
         edge=d.xpos[toolbody]+tool['rotation']@tool['lip']
         if step%cadence==0:
             if audit is not None:audit.begin_transfer(live)
@@ -154,9 +170,19 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
             surface=bank.surface(probe);reference_surface=bank.surface(probe,initial_height);slope=float(np.rad2deg(np.arctan2(reference_surface[1]-reference_surface[0],cell)))
             wedge=None
             if kind!='static' and edge[2]<surface[0]-1e-5:
-                wedge=FailureWedge(tuple(edge),tool['width'],tool['separation'],slope,bank.material.internal_friction_deg)
+                separation=tool['separation']
+                if cat_motion is not None:
+                    delta=tool['polygon'][-1]-tool['polygon'][0]
+                    mouth=tool['rotation']@np.array([delta[0],0,delta[1]])
+                    separation=float(np.rad2deg(np.arctan2(mouth[2],mouth[0])))
+                wedge=FailureWedge(tuple(edge),tool['width'],separation,slope,bank.material.internal_friction_deg)
+                if cat_motion is not None:
+                    valid=(cat_motion.controller.phase in {'approach','dig'})
+                    try:wedge.plane_angle_rad
+                    except ValueError:valid=False
+                    if not valid:wedge=None;cat_motion.wedge_skipped+=1
                 before=transition.begin(live) if transition else None
-                added=bank.activate(wedge,conserve_momentum=options.get("conserve_activation_momentum",False))
+                added=bank.activate(wedge,conserve_momentum=options.get("conserve_activation_momentum",False)) if wedge is not None else 0.
                 activated_total+=added
                 if transition:transition.end("bank_to_fluid",before,live,transferred_mass_kg=added)
             inside=np.zeros(capacity,bool)
@@ -231,7 +257,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                     d.qpos[q[i]:q[i]+7]=[*point,1,0,0,0];d.qvel[v[i]:v[i]+6]=0
                     d.qvel[v[i]:v[i]+3]=0. if options.get("zero_birth_velocity") else bank.last_transfer_velocity
                     generation[i]+=1;newborn[i]=True
-                    m.geom_contype[geoms[i]]=4;m.geom_conaffinity[geoms[i]]=7;m.body_gravcomp[bodies[i]]=0;m.body_contype[bodies[i]]=4;m.body_conaffinity[bodies[i]]=7
+                    m.geom_contype[geoms[i]]=4;m.geom_conaffinity[geoms[i]]=15 if cat_motion is not None else 7;m.body_gravcomp[bodies[i]]=0;m.body_contype[bodies[i]]=4;m.body_conaffinity[bodies[i]]=15 if cat_motion is not None else 7
                     live[i]=True;ever_inside[i]=False;dwell[i]=0;pool=pool[1:];occupied.append(point.tolist());spawned+=1
                     if transition:transition.birth(before,live,i,point,particle_mass[i])
             m.hfield_data[:]=bank.height.ravel()/3.
@@ -263,7 +289,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                 for name in ['previous_inside','contacted','entered','acquired','exited','extraction_spilled','unverified_entry']:
                     getattr(funnel,name)[reset]=False
                 first_event=len(funnel.events)
-                funnel.sample(local_all,inside,touching,'penetration' if t<3.5 else 'hold',t)
+                funnel.sample(local_all,inside,touching,cat_motion.controller.phase if cat_motion is not None else ('penetration' if t<3.5 else 'hold'),t)
                 for event in funnel.events[first_event:]:event['generation']=int(generation[event['id']])
                 for i in np.flatnonzero(live&inside&funnel.entered):verified_acquired.add((int(i),int(generation[i])))
             ledger=bank.accounting(particle_mass[live],inside[live],ever_inside[live]&~inside[live])
@@ -279,10 +305,13 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
         if audit is not None and step%cadence!=0:
             audit.observe(t,wedge,live,inside,initial_height,ledger)
         maxwarnings=np.maximum(maxwarnings,[w.number for w in d.warning])
+        if cat_motion is not None and cat_motion.controller.phase=='done':break
         if step<round(duration/dt):
             if audit is not None:audit.project(wedge,live)
             mujoco.mj_step(m,d)
     rows=np.asarray(rows);wall=time.monotonic()-start
+    requested_duration=duration
+    if cat_motion is not None:duration=float(rows[-1,0])
     result={'backend':'multiscale_terrain','case':kind,'cell_m':cell,'particle_diameter_m':diameter,'particle_capacity':capacity,
         'material':vars(bank.material),'initial_particle_count':0,'max_live_particle_count':int(np.max(np.sum(masks,axis=1))),
         'mouth_entry_events':funnel.crossings_in if funnel else 0,'verified_acquired_generations':len(verified_acquired),
@@ -305,6 +334,10 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
     if audit is not None:
         result['validation']=audit.save(output)
         result['limitations'][1]='Weight-supported aggregate Mohr-Coulomb projection enabled only when requested. No solved confinement/stress or dilatant volume flow; native particle-bank tangential friction disabled in validation mode to avoid counting bank shear twice. Tool reaction remains resolved-contact only.'
+    if cat_motion is not None:
+        result['cat_scoop']=cat_motion.save(output)
+        result['requested_duration_s']=requested_duration
+        result['limitations']=[*result['cat_scoop']['limitations'],'Exploratory controller experiment; existing M2 acceptance is not promoted.']
     if transition is not None:result['transition_audit']=transition.save(output)
     if conservative:
         result['field_ledger']={k:(v.tolist() if isinstance(v,np.ndarray) else v) for k,v in bank._ledger().items()}

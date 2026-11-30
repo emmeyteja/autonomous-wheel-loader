@@ -22,9 +22,10 @@ HELP = "W/S: forward/reverse\nA/D: articulate left/right\nR/F: boom raise/lower\
 class ManualVehicle:
     """Map physical targets to existing bounded force/torque actuators."""
 
-    def __init__(self, model):
+    def __init__(self, model, *, data=None, vehicle_nv=None):
         self.m = model
-        self.d = mujoco.MjData(model)
+        self.vehicle_nv = model.nv if vehicle_nv is None else vehicle_nv
+        self.d = mujoco.MjData(model) if data is None else data
         joint = lambda n: model.joint(n).id
         self.names = ["liftL", "liftR", "curlL", "curlR"]
         self.acts = np.array([model.actuator(n).id for n in self.names])
@@ -79,19 +80,21 @@ class ManualVehicle:
             mujoco.mjtConstraint.mjCNSTR_EQUALITY
         )
         if mujoco.mj_isSparse(m):
-            J = np.zeros((int(eq.sum()), m.nv))
+            J = np.zeros((int(eq.sum()), self.vehicle_nv))
             for row, k in enumerate(np.flatnonzero(eq)):
                 start = int(d.efc_J_rowadr[k])
                 n = int(d.efc_J_rownnz[k])
-                J[row, d.efc_J_colind[start : start + n]] = d.efc_J[start : start + n]
+                cols=d.efc_J_colind[start : start + n];values=d.efc_J[start : start + n]
+                valid=cols<self.vehicle_nv
+                J[row,cols[valid]]=values[valid]
         else:
-            J = d.efc_J.reshape(d.nefc, m.nv)[eq]
-        A = np.zeros((m.nv, m.nu))
+            J = d.efc_J.reshape(d.nefc, m.nv)[eq,:self.vehicle_nv]
+        A = np.zeros((self.vehicle_nv, m.nu))
         for k in range(m.nu):
             j = m.actuator_trnid[k, 0]
             A[m.jnt_dofadr[j], k] = m.actuator_gear[k, 0]
         self.feed = np.linalg.lstsq(
-            np.column_stack((A, J.T))[6:], d.qfrc_bias[6:], rcond=1e-10
+            np.column_stack((A, J.T))[6:], d.qfrc_bias[6:self.vehicle_nv], rcond=1e-10
         )[0][: m.nu]
 
     def apply(self):

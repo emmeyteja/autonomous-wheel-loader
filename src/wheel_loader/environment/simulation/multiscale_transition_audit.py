@@ -104,7 +104,11 @@ class TransitionAudit:
         speed = np.linalg.norm(velocity, axis=1)
         # Opposing reaction work delivered by the imposed/measured tool boundary.
         force = np.sum(forces, axis=0) if forces else np.zeros(3)
-        power = -float(force @ np.array([self.d.qvel[0], 0., self.d.qvel[1]]))
+        if self.options.get('cat_controller') is not None:
+            jacp=np.zeros((3,self.m.nv));jacr=np.zeros_like(jacp)
+            mujoco.mj_jac(self.m,self.d,jacp,jacr,self.d.xpos[self.toolbody],self.toolbody)
+            power=-float(force@(jacp@self.d.qvel)+np.asarray(wrench['moment'])@(jacr@self.d.qvel))
+        else:power = -float(force @ np.array([self.d.qvel[0], 0., self.d.qvel[1]]))
         if self.previous is not None:
             self.work += .5*(power+self.previous[1])*(t-self.previous[0])
         self.previous = (t, power)
