@@ -216,6 +216,104 @@ class ContinuumBank:
         self.fluid_velocity[:]=u
         return float(deposit.sum())
 
+    def _ledger(self):
+        if not hasattr(self,'field_ledger'):
+            vec=lambda:np.zeros(3)
+            self.field_ledger=dict(gravity_impulse=vec(),support_impulse=vec(),exchange_impulse_on_field=vec(),
+                exited_momentum=vec(),deposited_momentum=vec(),gravity_ke_J=0.,support_dissipation_J=0.,
+                exchange_dissipation_J=0.,transport_ke_change_J=0.,exited_ke_J=0.,deposited_ke_J=0.,
+                transport_potential_change_J=0.)
+        return self.field_ledger
+
+    def field_momentum(self):
+        return (self.fluid[...,None]*self.fluid_velocity).sum((0,1,2))
+
+    def field_kinetic_energy(self):
+        return .5*float((self.fluid*np.sum(self.fluid_velocity**2,axis=-1)).sum())
+
+    def exchange_momentum(self,links,particle_velocity,particle_mass,dt,relaxation_s):
+        """Pairwise implicit drag between residual voxels and resolved particles.
+
+        ``links`` [z,y,x] holds a particle index or -1. Each particle and its
+        linked voxel set relax toward their common velocity with reduced mass;
+        returned impulses act on particles and are equal/opposite to the field
+        change, so linear momentum is conserved and the KE change is
+        nonpositive. ``relaxation_s`` is a numerical coupling time, not a
+        calibrated material property. Returns particle impulses [N,3] (N s).
+        """
+        pv=np.asarray(particle_velocity,float);pm=np.asarray(particle_mass,float);n=len(pv)
+        if dt<=0 or relaxation_s<=0 or pv.shape!=(n,3) or pm.shape!=(n,) or np.any(pm<=0):
+            raise ValueError('Invalid momentum-exchange input')
+        links=np.asarray(links,int)
+        if links.shape!=self.fluid.shape or links.max(initial=-1)>=n:raise ValueError('Invalid voxel links')
+        impulse=np.zeros((n,3));sel=(links>=0)&(self.fluid>0)
+        if not n or not sel.any():return impulse
+        p=links[sel];mv=self.fluid[sel];uv=self.fluid_velocity[sel]
+        M=np.bincount(p,mv,minlength=n);P=np.stack([np.bincount(p,mv*uv[:,k],minlength=n) for k in range(3)],-1)
+        linked=M>0;U=np.zeros((n,3));U[linked]=P[linked]/M[linked,None]
+        mu=np.where(linked,pm*M/np.where(linked,pm+M,1.),0.)
+        a=1-np.exp(-dt/relaxation_s);J=a*mu[:,None]*(pv-U)
+        ke0=self.field_kinetic_energy()+.5*float((pm*np.sum(pv*pv,1)).sum())
+        uv=uv+J[p]/M[p,None];self.fluid_velocity[sel]=uv
+        after=pv-J/pm[:,None]
+        ke1=self.field_kinetic_energy()+.5*float((pm*np.sum(after*after,1)).sum())
+        led=self._ledger();led['exchange_impulse_on_field']+=J.sum(0);led['exchange_dissipation_J']+=ke0-ke1
+        return -J
+
+    def advance_field(self,dt,wedge=None,*,transport=True,return_to_bank=True,gravity=9.81):
+        """Conservative residual-field update: mass and momentum move together.
+
+        Order: gravity impulse; frictional unilateral support on the resting
+        bank (Coulomb, friction = internal friction angle, impulse recorded as
+        a bank sink); donor-cell transport of mass and momentum with exits
+        accumulated; legacy outside-wedge return with momentum/KE recorded.
+        No pressure/stress, no direct bucket contact: the field reaches the
+        tool only through particle exchange. Not a calibrated soil law.
+        """
+        if dt<=0 or not np.isfinite(dt):raise ValueError('Positive finite timestep required')
+        led=self._ledger();m=self.fluid;u=self.fluid_velocity
+        ke=self.field_kinetic_energy()
+        u[...,2]-=gravity*dt*(m>0);led['gravity_impulse']+=np.array([0,0,-gravity*dt*m.sum()])
+        ke1=self.field_kinetic_energy();led['gravity_ke_J']+=ke1-ke
+        zz=self.z[:,None,None]
+        supported=(m>0)&(zz-self.dz/2<=self.height[None,:,:]+1e-9)
+        down=supported&(u[...,2]<0)
+        dvn=np.where(down,-u[...,2],0.);u[...,2]+=dvn
+        tangential=u[...,:2];speed=np.linalg.norm(tangential,axis=-1)
+        cap=np.tan(np.deg2rad(self.material.internal_friction_deg))*dvn
+        scale=np.where(down&(speed>0),np.maximum(speed-cap,0)/np.where(speed>0,speed,1),1.)
+        before_t=tangential.copy();u[...,:2]*=scale[...,None]
+        led['support_impulse']+=np.concatenate([(m[...,None]*(u[...,:2]-before_t)).sum((0,1,2)),[float((m*dvn).sum())]])
+        ke2=self.field_kinetic_energy();led['support_dissipation_J']+=ke1-ke2
+        pe0=gravity*float((m*zz).sum())
+        P=m[...,None]*u
+        sizes=np.array([self.dx,self.dy,self.dz])
+        n=max(1,int(np.ceil(np.max(abs(u)/sizes,initial=0)*dt/.4)))
+        if n>500:raise RuntimeError('Fluid transport CFL overflow')
+        for _ in range(n if transport else 0):
+            for comp,axis,spacing in [(0,2,self.dx),(1,1,self.dy),(2,0,self.dz)]:
+                for sign in [-1,1]:
+                    rate=np.maximum(sign*u[...,comp],0)*dt/n/spacing
+                    sent=m*rate;sentP=P*rate[...,None];m-=sent;P-=sentP
+                    shifted=np.roll(sent,sign,axis=axis);shiftedP=np.roll(sentP,sign,axis=axis)
+                    edge=[slice(None)]*3;edge[axis]=0 if sign>0 else -1;edge=tuple(edge)
+                    out=shifted[edge];outP=shiftedP[edge]
+                    self.exited_mass+=float(out.sum());led['exited_momentum']+=outP.sum((0,1))
+                    led['exited_ke_J']+=.5*float((np.sum(outP*outP,-1)/np.where(out>0,out,1)).sum())
+                    shifted[edge]=0;shiftedP[edge]=0;m+=shifted;P+=shiftedP
+            u[:]=np.divide(P,m[...,None],out=np.zeros_like(P),where=m[...,None]>1e-15)
+        led['transport_potential_change_J']+=gravity*float((m*zz).sum())-pe0
+        led['transport_ke_change_J']+=self.field_kinetic_energy()-ke2
+        u[m<=1e-15]=0
+        zz3,yy,xx=np.meshgrid(self.z,self.y,self.x,indexing='ij');points=np.stack([xx,yy,zz3],-1)
+        outside=np.ones(m.shape,bool) if wedge is None else ~wedge.contains(points+np.array([0,0,self.dz/2]))
+        deposit=np.where(outside&(zz3<=self.height[None,:,:]+self.dz),m,0.) if return_to_bank else np.zeros_like(m)
+        dp=(deposit[...,None]*u).sum((0,1,2));dke=.5*float((deposit*np.sum(u*u,-1)).sum())
+        led['deposited_momentum']+=dp;led['deposited_ke_J']+=dke
+        self.deposited_momentum+=dp;self.deposited_kinetic_energy+=dke
+        m-=deposit;self.mass+=deposit.sum(0);u[m<=1e-15]=0
+        return float(deposit.sum())
+
     def relax_surface(self,iterations=10):
         """Local repose cellular rule; conservative mass transfers, no particles.
 

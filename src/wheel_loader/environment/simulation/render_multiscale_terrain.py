@@ -13,6 +13,7 @@ def render(folder):
     with np.load(folder/'motion.npz') as archive:a={k:archive[k] for k in archive.files}
     result=json.loads((folder/'result.json').read_text());ledger=json.loads((folder/'accounting.json').read_text())
     transition_audit=(folder/'transition_summary.json').exists()
+    conservative='field_ledger' in result
     force_audit=json.loads((folder/'force_audit.json').read_text()) if (folder/'force_audit.json').exists() else None
     m=mujoco.MjModel.from_binary_path(str(folder/'compiled_model.mjb'));d=mujoco.MjData(m)
     m.vis.headlight.ambient[:]=[.6,.6,.6];m.vis.headlight.diffuse[:]=[.5,.5,.5]
@@ -55,12 +56,12 @@ def render(folder):
                 line([end,y-width/2,ze],[end,y+width/2,ze])
             frame=Image.new('RGB',(1280,720),(18,23,30));frame.paste(Image.fromarray(r.render()),(0,0));draw=ImageDraw.Draw(frame)
             draw.rectangle((0,0,1280,65),fill=(18,23,30))
-            draw.text((15,10),'TRANSITION AUDIT | FORCE INCOMPLETE | ENERGY / CONVERGENCE FAILED' if transition_audit else 'MULTISCALE TERRAIN | RESEARCH PROTOTYPE | FORCE GATE INCOMPLETE',font=large,fill='white')
+            draw.text((15,10),'CONSERVATIVE FIELD | NUMERICAL CLOSURE ONLY | CONVERGENCE / FORCE NOT VALIDATED' if conservative else 'TRANSITION AUDIT | FORCE INCOMPLETE | ENERGY / CONVERGENCE FAILED' if transition_audit else 'MULTISCALE TERRAIN | RESEARCH PROTOTYPE | FORCE GATE INCOMPLETE',font=large,fill='white')
             draw.text((15,38),'Recorded physics replay 1x | bank starts with ZERO particles | green: geometric bucket occupancy',font=font,fill=(255,197,84))
             l=ledger[i]
             lines=[f'{result["case"].upper()} | t={row[0]:.2f} s',f'Cell: {result["cell_m"]:.2f} m',f'Particle d: {result["particle_diameter_m"]:.2f} m',f'Active slots: {int(row[13])}','',
                 f'Bank: {l["resting_continuum_mass_kg"]:.1f} kg',f'Particles: {l["active_particle_mass_kg"]:.1f} kg',f'Fluid: {l["fluidized_mass_kg"]:.1f} kg',f'Bucket: {l["bucket_retained_mass_kg"]:.1f} kg',f'Spill/exit: {l["spilled_exited_mass_kg"]:.1f} kg',f'Balance: {l["mass_residual_kg"]:.1e} kg','',
-                f'Resolved force: {np.linalg.norm(row[4:7]):.0f} N','Reaction is INCOMPLETE','Fluid force feedback missing','', 'Cyan: failure plane boundary','Brown bank: resting continuum','NO full-pile DEM','NO breakout/retention test','NO material calibration']
+                f'Resolved force: {np.linalg.norm(row[4:7]):.0f} N','Reaction is INCOMPLETE',*(['Field: particle drag only','No field-bucket contact'] if conservative else ['Fluid force feedback missing']),'', 'Cyan: failure plane boundary','Brown bank: resting continuum','NO full-pile DEM','NO breakout/retention test','NO material calibration']
             if force_audit is not None:
                 audit=force_audit[min(i*5,len(force_audit)-1)]
                 lines=[f'PENETRATION | t={row[0]:.2f} s',f'Cell / d: {result["cell_m"]:.2f}/{result["particle_diameter_m"]:.2f} m',

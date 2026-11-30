@@ -87,6 +87,8 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
         raise ValueError('Invalid multiscale fixture configuration')
     if validation is not None and diagnostics is not None:raise ValueError("Separate strength and transition experiments")
     options=diagnostics or {}
+    conservative=bool(options.get('conservative_field'))
+    if conservative:options={**options,'conserve_activation_momentum':True}
     dt=.002;cadence=5;bank=create_bank(cell,material)
     if validation is not None or options.get("common_bank"):
         from .multiscale_validation import controlled_bank
@@ -180,8 +182,23 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                 bank.exited_mass+=particle_mass[i];live[i]=False;m.geom_contype[geoms[i]]=0;m.geom_conaffinity[geoms[i]]=0;m.body_gravcomp[bodies[i]]=1;m.body_contype[bodies[i]]=0;m.body_conaffinity[bodies[i]]=0
                 d.qpos[q[i]:q[i]+7]=initial_pool[q[i]:q[i]+7];d.qvel[v[i]:v[i]+6]=0
                 if transition:transition.end("particle_boundary_exit",before,live)
-            # Eulerian residual advection by nearest resolved particle velocity.
             voxels=np.argwhere(bank.fluid>1e-12);u=np.zeros(bank.fluid.shape+(3,))
+            if conservative:
+                # Residual field carries its own momentum; particles and field
+                # exchange equal/opposite impulses, so field inertia reaches
+                # the tool through resolved particle contacts.
+                before=transition.begin(live) if transition else None
+                links=-np.ones(bank.fluid.shape,int);alive=np.flatnonzero(live)
+                if len(voxels) and len(alive):
+                    centres=np.column_stack([bank.x[voxels[:,2]],bank.y[voxels[:,1]],bank.z[voxels[:,0]]])
+                    distance,index=cKDTree(xyz[alive]).query(centres)
+                    near=distance<diameter*2;links[tuple(voxels[near].T)]=index[near]
+                    impulse=bank.exchange_momentum(links,linear[alive],particle_mass[alive],dt*cadence,options.get('field_relaxation_s',.02))
+                    for k,i in enumerate(alive):d.qvel[v[i]:v[i]+3]+=impulse[k]/particle_mass[i]
+                bank.advance_field(dt*cadence,wedge,transport=options.get("fluid_transport",True),return_to_bank=options.get("fluid_return",True))
+                if transition:transition.end("fluid_transport_and_return",before,live)
+                voxels=voxels[:0]
+            # Legacy Eulerian residual advection by nearest resolved particle velocity.
             if len(voxels):
                 centres=np.column_stack([bank.x[voxels[:,2]],bank.y[voxels[:,1]],bank.z[voxels[:,0]]])
                 fluid_u=np.zeros_like(centres)
@@ -194,9 +211,10 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                 # The heightfield supports fluid. No below-ground boundary sink.
                 floor=bank.surface(centres[:,:2]);fluid_u[:,2]=np.maximum(fluid_u[:,2],-(np.maximum(centres[:,2]-floor-bank.dz/2,0))/(dt*cadence))
                 u[tuple(voxels.T)]=fluid_u
-            before=transition.begin(live) if transition else None
-            bank.advect_fluid(u,dt*cadence,wedge,transport=options.get("fluid_transport",True),return_to_bank=options.get("fluid_return",True))
-            if transition:transition.end("fluid_transport_and_return",before,live)
+            if not conservative:
+                before=transition.begin(live) if transition else None
+                bank.advect_fluid(u,dt*cadence,wedge,transport=options.get("fluid_transport",True),return_to_bank=options.get("fluid_return",True))
+                if transition:transition.end("fluid_transport_and_return",before,live)
             if wedge is not None and np.any(~live):
                 mask=wedge.contains(candidates)&(candidates[:,2]-r>bank.surface(candidates[:,:2])+.002)
                 # Stay within the former bank envelope and strictly ahead of the
@@ -288,6 +306,9 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
         result['validation']=audit.save(output)
         result['limitations'][1]='Weight-supported aggregate Mohr-Coulomb projection enabled only when requested. No solved confinement/stress or dilatant volume flow; native particle-bank tangential friction disabled in validation mode to avoid counting bank shear twice. Tool reaction remains resolved-contact only.'
     if transition is not None:result['transition_audit']=transition.save(output)
+    if conservative:
+        result['field_ledger']={k:(v.tolist() if isinstance(v,np.ndarray) else v) for k,v in bank._ledger().items()}
+        result['limitations'][0]='Residual field carries conserved momentum with gravity, Coulomb bank support and particle drag exchange; no pressure/stress and no direct bucket contact.'
     np.savez_compressed(output/'motion.npz',rows=rows,qpos=states,qvel=velocities,height=heights,fluid_column_mass=fluids,active=masks,wedge=wedges,x=bank.x,y=bank.y,initial_height=initial_height)
     np.savez_compressed(output/'terrain_final.npz',resting_mass=bank.mass,fluid_mass=bank.fluid,fluid_velocity=bank.fluid_velocity,compaction=bank.compaction,occupancy=bank.occupancy(),x=bank.x,y=bank.y,z=bank.z)
     (output/'conversion_events.json').write_text(json.dumps({'events':bank.transfer_log,'deposited_momentum_kg_m_s':bank.deposited_momentum.tolist(),'deposited_kinetic_energy_J':bank.deposited_kinetic_energy},indent=2)+'\n')

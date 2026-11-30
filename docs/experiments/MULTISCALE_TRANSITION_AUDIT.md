@@ -134,3 +134,44 @@ Detailed scalar comparisons, final momentum/KE, speed quantiles, transition sums
 ![Controlled transition comparisons](multiscale_transition_comparison.png)
 
 ![Baseline and local correction](multiscale_activation_fix_comparison.png)
+
+## Conservative residual field (opt-in follow-up)
+
+This addresses the first #25 gate: conservative residual momentum with explicit boundary fluxes. Default behaviour is unchanged, and the legacy cases above still reproduce. Enable it with `diagnostics={'conservative_field': True}`, which also turns on the stationary-activation momentum mixing above.
+
+- `ContinuumBank.advance_field`: gravity impulse, then unilateral bank support with Coulomb friction (internal friction angle). Donor-cell transport then moves **mass and momentum together**. Exits accumulate mass, momentum and KE. The legacy outside-wedge return records deposited momentum and KE. Field velocity is now `P/m` and is never overwritten from particles. This removes the masking found in the activation-fix experiment.
+- `ContinuumBank.exchange_momentum`: implicit reduced-mass drag between each particle and the voxels linked to it (nearest particle within 2d, as in legacy). Impulses are equal and opposite, so linear momentum is conserved and the exchange KE change is never positive. Field inertia now reaches the bucket, but only **through resolved particle contacts**. There is no direct field–bucket contact and no pressure or stress. The relaxation time (default 20 ms) is a numerical coupling parameter, not a material property.
+- Every term is in a per-run `field_ledger`. The analysis checks that summed field-step momentum and KE changes equal the ledger's external terms.
+
+Ten 5 s runs (`K_*`): the servo cases, imposed-path diameter sweep A, common-bank grid sweep B, a repeat, and a 10 ms coupling-time variant.
+
+| Case | Bucket kg | Peak opposing X N | Mean opposing X N | Signed work J | Particles kg | Field kg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| K_servo_grid_coarse (0.15/0.12) | 9.37 | 414 | 6.1 | −0.1 | 103.1 | 164.0 |
+| K_servo_particles_coarse (0.10/0.12) | 0.00 | 152 | 0.3 | 0.0 | 110.1 | 102.3 |
+| K_servo_fine (0.10/0.08) | 20.14 | 13,104 | 423.5 | 164.6 | 95.8 | 150.9 |
+| K_A_d12 | 18.75 | 457 | 3.5 | 1.0 | 103.1 | 55.0 |
+| K_A_d10 | 23.05 | 39,253 | 762.0 | 297.3 | 118.0 | 96.9 |
+| K_A_d08 | 18.05 | 7,139 | 1,488.6 | 166.4 | 111.1 | 103.8 |
+| K_A_d08_tau10ms | 25.00 | 5,713 | 1,047.8 | 150.2 | 104.8 | 102.4 |
+| K_B_grid20 | 18.75 | 50,892 | 5,303.1 | 1,007.8 | 58.6 | 110.6 |
+| K_B_grid10 | 18.75 | 1,105 | 5.1 | 0.8 | 105.5 | 56.4 |
+
+- **Pass (numerical closure only):** mass error ≤ 7e-11 kg. Field momentum closes to ≤ 6e-10 kg m/s against changes of 150–210 kg m/s. Field KE closes to ~1e-12 J. Activation momentum change is ~1e-14 kg m/s. The fine repeat is bitwise identical.
+- **Diameter sensitivity of payload is much smaller but still fails.** Imposed-path A payload is 18.75 / 23.05 / 18.05 kg, compared with legacy 0 / 32.55 / 48.60 kg. Successive changes are 18.7% (passes the 20% screen) and 21.7% (fails). 18.75 kg is exactly eight 0.12 m spheres: payload at that diameter is quantized by sphere mass.
+- **Force and work still fail by 44–100%.** Mean opposing force ranges from 3 N to 5.3 kN. Peaks come from sporadic particle jamming. This is the missing collective failure resistance (#25 gate 3), not a field-momentum defect. The coarse servo case 0.10/0.12 still collects nothing.
+- **The coupling time matters.** Halving it changes payload by 28% and mean force by 30%. Until the result is shown to be insensitive to this numerical parameter, no value is preferred.
+- **Relocation energy is not closed.** Gravity does 547–628 J of KE work on the field, but the transported field's potential energy falls by only 337–531 J. First-order donor-cell transport and its mixing losses (−173 to −337 J) account for the gap. Birth and settling relocation energy (gate 2) remain open.
+- A lower fine payload than legacy (20.1 vs 48.6 kg) is **not** an improvement or a regression in physical accuracy. Neither version is calibrated.
+
+Gates: field momentum/energy closure **pass**. Resolution convergence **fail**. Coupling-time insensitivity **fail**. Complete soil reaction **fail**. Relocation energy **open**. Physical validation **not performed**. M2 **not ready**.
+
+```bash
+MULTISCALE_RUN_GUARD_S=1500 PYTHONPATH=src .venv/bin/python scripts/diagnose_multiscale_transitions.py --output outputs/conservative_field --workers 10 --conservative-path outputs/transition_audit/repro_fine/motion.npz
+PYTHONPATH=src .venv/bin/python scripts/analyze_multiscale_transitions.py --root outputs/conservative_field --conservative
+PYTHONPATH=src MUJOCO_GL=egl .venv/bin/python -m wheel_loader.environment.simulation.render_multiscale_terrain outputs/conservative_field/K_servo_fine
+```
+
+Results: [sanitized JSON](multiscale_conservative_field_results.json). Playable **recorded replay** (not live): `outputs/conservative_field/K_servo_fine/replay.mp4`.
+
+![Conservative field resolution comparison](multiscale_conservative_field_comparison.png)

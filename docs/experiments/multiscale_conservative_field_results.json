@@ -1,0 +1,792 @@
+{
+  "scope": "Conservative residual field; numerical closure only, NO physical validation",
+  "cases": {
+    "K_A_d08": {
+      "cell_m": 0.1,
+      "diameter_m": 0.08,
+      "bucket_kg": 18.0526804729802,
+      "max_bucket_kg": 18.74701433732559,
+      "peak_cutting_N": 7138.602643400486,
+      "mean_cutting_N": 1488.6262870351568,
+      "boundary_work_J": 166.39404033573265,
+      "active_stock_kg": 111.09341829526274,
+      "fluid_kg": 103.84465436231298,
+      "activated_flux_kg": 865.7059471303942,
+      "mouth_entries": 38,
+      "max_mass_error_kg": 8.36735125631094e-11,
+      "wall_s": 63.728824293008074,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -3182.4713745033587
+        ],
+        "support_impulse": [
+          51.34108812527326,
+          0.013412638854501852,
+          2772.7842414549295
+        ],
+        "exchange_impulse_on_field": [
+          -50.873234964197216,
+          -0.7039966897212443,
+          222.99088192634014
+        ],
+        "exited_momentum": [
+          -0.010514111940650772,
+          -0.003593444659460616,
+          -0.0302844873588854
+        ],
+        "deposited_momentum": [
+          1.711518488379081,
+          0.08855831844757144,
+          -140.23832996061645
+        ],
+        "gravity_ke_J": 610.4594834527838,
+        "support_dissipation_J": 227.5852937542154,
+        "exchange_dissipation_J": 499.269385500913,
+        "transport_ke_change_J": -216.32393138234778,
+        "exited_ke_J": 0.09370927841982851,
+        "deposited_ke_J": 42.11210655539759,
+        "transport_potential_change_J": -493.7284583781334
+      }
+    },
+    "K_A_d08_tau10ms": {
+      "cell_m": 0.1,
+      "diameter_m": 0.08,
+      "bucket_kg": 24.99601911643412,
+      "max_bucket_kg": 25.69035298077951,
+      "peak_cutting_N": 5712.809153652992,
+      "mean_cutting_N": 1047.8149092665794,
+      "boundary_work_J": 150.18216922703053,
+      "active_stock_kg": 104.84441351615423,
+      "fluid_kg": 102.40547211156411,
+      "activated_flux_kg": 871.4328948502849,
+      "mouth_entries": 60,
+      "max_mass_error_kg": 1.2187229003757238e-10,
+      "wall_s": 61.54719944414683,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -3221.068236709299
+        ],
+        "support_impulse": [
+          56.01275979598292,
+          1.6559417007002992,
+          2711.000142167493
+        ],
+        "exchange_impulse_on_field": [
+          -52.99114457618798,
+          -5.675866120693715,
+          330.23054158246094
+        ],
+        "exited_momentum": [
+          -0.008282101248556568,
+          -0.0013292759256455717,
+          -0.042833883933278014
+        ],
+        "deposited_momentum": [
+          3.574775578681881,
+          -3.0448004604945202,
+          -137.565882459979
+        ],
+        "gravity_ke_J": 588.0952309226404,
+        "support_dissipation_J": 224.22360330777622,
+        "exchange_dissipation_J": 564.5340930804769,
+        "transport_ke_change_J": -224.1437201446415,
+        "exited_ke_J": 0.12173536999741942,
+        "deposited_ke_J": 50.23322908399342,
+        "transport_potential_change_J": -479.3214179792023
+      }
+    },
+    "K_A_d10": {
+      "cell_m": 0.1,
+      "diameter_m": 0.1,
+      "bucket_kg": 23.0540540895931,
+      "max_bucket_kg": 27.12241657599188,
+      "peak_cutting_N": 39252.88117513032,
+      "mean_cutting_N": 761.9828814668718,
+      "boundary_work_J": 297.25338085716294,
+      "active_stock_kg": 117.9825121055647,
+      "fluid_kg": 96.88405686173185,
+      "activated_flux_kg": 873.7138206358702,
+      "mouth_entries": 31,
+      "max_mass_error_kg": 1.000444171950221e-10,
+      "wall_s": 57.64181247795932,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -3181.836338356611
+        ],
+        "support_impulse": [
+          45.63248918992106,
+          -8.246607438868084,
+          2642.0105900951203
+        ],
+        "exchange_impulse_on_field": [
+          -40.96052544921495,
+          8.700773540791987,
+          364.5440891969232
+        ],
+        "exited_momentum": [
+          -0.021143635786524523,
+          -0.010567406012408133,
+          -0.08612623080827732
+        ],
+        "deposited_momentum": [
+          1.0671572551311839,
+          -0.5891340666316672,
+          -139.18736091782216
+        ],
+        "gravity_ke_J": 609.8254411355093,
+        "support_dissipation_J": 226.01949453602492,
+        "exchange_dissipation_J": 821.7527563230758,
+        "transport_ke_change_J": -271.59043389268044,
+        "exited_ke_J": 0.24211306982773384,
+        "deposited_ke_J": 58.496140371547035,
+        "transport_potential_change_J": -505.9596457599611
+      }
+    },
+    "K_A_d12": {
+      "cell_m": 0.1,
+      "diameter_m": 0.12,
+      "bucket_kg": 18.747014337325584,
+      "max_bucket_kg": 18.747014337325584,
+      "peak_cutting_N": 457.4575224929455,
+      "mean_cutting_N": 3.451590880248401,
+      "boundary_work_J": 0.9508390594710998,
+      "active_stock_kg": 103.10857885529072,
+      "fluid_kg": 54.948929502133765,
+      "activated_flux_kg": 855.1769818131742,
+      "mouth_entries": 8,
+      "max_mass_error_kg": 7.09405867382884e-11,
+      "wall_s": 50.69217287003994,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -2756.2450730648166
+        ],
+        "support_impulse": [
+          59.62353780879295,
+          -9.953269103024425,
+          2304.9431763514044
+        ],
+        "exchange_impulse_on_field": [
+          -44.51119060161775,
+          14.049017781691546,
+          256.555576497087
+        ],
+        "exited_momentum": [
+          -0.0019732827440191968,
+          0.001083526673292039,
+          -0.008927188120998266
+        ],
+        "deposited_momentum": [
+          3.617091116409057,
+          2.187550208140949,
+          -185.92183985123833
+        ],
+        "gravity_ke_J": 606.9694302658573,
+        "support_dissipation_J": 258.6561929316067,
+        "exchange_dissipation_J": 775.7573638275194,
+        "transport_ke_change_J": -324.9469871964646,
+        "exited_ke_J": 0.01886295855725896,
+        "deposited_ke_J": 78.26635180659628,
+        "transport_potential_change_J": -515.0389771382187
+      }
+    },
+    "K_B_grid10": {
+      "cell_m": 0.1,
+      "diameter_m": 0.12,
+      "bucket_kg": 18.747014337325584,
+      "max_bucket_kg": 21.090391129491284,
+      "peak_cutting_N": 1104.6312499976614,
+      "mean_cutting_N": 5.056969622841737,
+      "boundary_work_J": 0.8162892596018136,
+      "active_stock_kg": 105.45195564745642,
+      "fluid_kg": 56.40550554416267,
+      "activated_flux_kg": 885.8338083306936,
+      "mouth_entries": 9,
+      "max_mass_error_kg": 7.639755494892597e-11,
+      "wall_s": 51.14071762585081,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -2871.2494014009776
+        ],
+        "support_impulse": [
+          59.151956178728476,
+          -12.373426003655359,
+          2408.5468476700426
+        ],
+        "exchange_impulse_on_field": [
+          -38.60231042361565,
+          17.026578329475885,
+          262.5922363159757
+        ],
+        "exited_momentum": [
+          -0.0017255614832759696,
+          -0.0010081321432606105,
+          -0.0058840465390688395
+        ],
+        "deposited_momentum": [
+          7.229472871780459,
+          0.9070798951549293,
+          -191.25621957249353
+        ],
+        "gravity_ke_J": 627.5740796667309,
+        "support_dissipation_J": 270.1781596448274,
+        "exchange_dissipation_J": 796.3755586368054,
+        "transport_ke_change_J": -336.9558130271888,
+        "exited_ke_J": 0.013269322564825558,
+        "deposited_ke_J": 81.80811975554016,
+        "transport_potential_change_J": -531.0529894804554
+      }
+    },
+    "K_B_grid20": {
+      "cell_m": 0.2,
+      "diameter_m": 0.12,
+      "bucket_kg": 18.747014337325584,
+      "max_bucket_kg": 18.747014337325584,
+      "peak_cutting_N": 50891.96990088881,
+      "mean_cutting_N": 5303.065709116047,
+      "boundary_work_J": 1007.7714011445969,
+      "active_stock_kg": 58.584419804142456,
+      "fluid_kg": 110.54857571738161,
+      "activated_flux_kg": 807.3738715505281,
+      "mouth_entries": 8,
+      "max_mass_error_kg": 6.366462912410498e-11,
+      "wall_s": 7.689970699138939,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -3369.6886717808534
+        ],
+        "support_impulse": [
+          113.05486002384687,
+          -1.7676214227069045,
+          3192.113704992129
+        ],
+        "exchange_impulse_on_field": [
+          -111.25849477927983,
+          3.172439918963863,
+          -100.91991011095669
+        ],
+        "exited_momentum": [
+          -1.0918959701916941e-05,
+          2.166830363219034e-06,
+          -5.2018153790773935e-05
+        ],
+        "deposited_momentum": [
+          2.458939235926577,
+          0.12597410134614903,
+          -267.85470206288653
+        ],
+        "gravity_ke_J": 486.0929702754469,
+        "support_dissipation_J": 193.38487064429918,
+        "exchange_dissipation_J": 230.98852643592852,
+        "transport_ke_change_J": -172.7279129813559,
+        "exited_ke_J": 0.00011361552345178661,
+        "deposited_ke_J": 131.31503159630245,
+        "transport_potential_change_J": -336.8473490346448
+      }
+    },
+    "K_servo_fine": {
+      "cell_m": 0.1,
+      "diameter_m": 0.08,
+      "bucket_kg": 20.135682066016376,
+      "max_bucket_kg": 27.079020709470296,
+      "peak_cutting_N": 13104.21036821536,
+      "mean_cutting_N": 423.50368856892266,
+      "boundary_work_J": 164.61618681168653,
+      "active_stock_kg": 95.81807327966412,
+      "fluid_kg": 150.93523369572347,
+      "activated_flux_kg": 800.7992023088019,
+      "mouth_entries": 54,
+      "max_mass_error_kg": 6.912159733474255e-11,
+      "wall_s": 71.53766002017073,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -3407.12572103606
+        ],
+        "support_impulse": [
+          34.78764078208959,
+          11.544509646605757,
+          3051.937850241963
+        ],
+        "exchange_impulse_on_field": [
+          -35.54255317751041,
+          -12.940724308071538,
+          119.92044644121617
+        ],
+        "exited_momentum": [
+          -0.010012617246173973,
+          -0.003501851733026137,
+          -0.029587135649951038
+        ],
+        "deposited_momentum": [
+          0.18815560670362996,
+          -0.4008784023315605,
+          -191.46809659649946
+        ],
+        "gravity_ke_J": 547.1683388425209,
+        "support_dissipation_J": 205.57037990481044,
+        "exchange_dissipation_J": 316.79782907721125,
+        "transport_ke_change_J": -182.1016463506801,
+        "exited_ke_J": 0.0922995697582898,
+        "deposited_ke_J": 62.05030944350394,
+        "transport_potential_change_J": -414.2093202684494
+      }
+    },
+    "K_servo_fine_repeat": {
+      "cell_m": 0.1,
+      "diameter_m": 0.08,
+      "bucket_kg": 20.135682066016376,
+      "max_bucket_kg": 27.079020709470296,
+      "peak_cutting_N": 13104.21036821536,
+      "mean_cutting_N": 423.50368856892266,
+      "boundary_work_J": 164.61618681168653,
+      "active_stock_kg": 95.81807327966412,
+      "fluid_kg": 150.93523369572347,
+      "activated_flux_kg": 800.7992023088019,
+      "mouth_entries": 54,
+      "max_mass_error_kg": 6.912159733474255e-11,
+      "wall_s": 75.61991923302412,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -3407.12572103606
+        ],
+        "support_impulse": [
+          34.78764078208959,
+          11.544509646605757,
+          3051.937850241963
+        ],
+        "exchange_impulse_on_field": [
+          -35.54255317751041,
+          -12.940724308071538,
+          119.92044644121617
+        ],
+        "exited_momentum": [
+          -0.010012617246173973,
+          -0.003501851733026137,
+          -0.029587135649951038
+        ],
+        "deposited_momentum": [
+          0.18815560670362996,
+          -0.4008784023315605,
+          -191.46809659649946
+        ],
+        "gravity_ke_J": 547.1683388425209,
+        "support_dissipation_J": 205.57037990481044,
+        "exchange_dissipation_J": 316.79782907721125,
+        "transport_ke_change_J": -182.1016463506801,
+        "exited_ke_J": 0.0922995697582898,
+        "deposited_ke_J": 62.05030944350394,
+        "transport_potential_change_J": -414.2093202684494
+      }
+    },
+    "K_servo_grid_coarse": {
+      "cell_m": 0.15,
+      "diameter_m": 0.12,
+      "bucket_kg": 9.373507168662792,
+      "max_bucket_kg": 9.373507168662792,
+      "peak_cutting_N": 413.79124883822954,
+      "mean_cutting_N": 6.070414850556578,
+      "boundary_work_J": -0.1203844255911942,
+      "active_stock_kg": 103.10857885529072,
+      "fluid_kg": 164.025876971648,
+      "activated_flux_kg": 772.7633207409285,
+      "mouth_entries": 4,
+      "max_mass_error_kg": 5.4569682106375694e-11,
+      "wall_s": 14.35520298499614,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -3955.101014879745
+        ],
+        "support_impulse": [
+          85.24834732512807,
+          -21.540863348078624,
+          3726.245520039876
+        ],
+        "exchange_impulse_on_field": [
+          -84.1430066222072,
+          27.836605949205754,
+          155.67224621420675
+        ],
+        "exited_momentum": [
+          -0.0008920604082540984,
+          0.00034383872414688293,
+          -0.002281442695592938
+        ],
+        "deposited_momentum": [
+          -2.5071235634259144,
+          2.8413928108145043,
+          -41.4821190943452
+        ],
+        "gravity_ke_J": 618.3609353105013,
+        "support_dissipation_J": 298.3573921540663,
+        "exchange_dissipation_J": 465.8491249458906,
+        "transport_ke_change_J": -254.09964701940817,
+        "exited_ke_J": 0.004190202213227849,
+        "deposited_ke_J": 24.40922780108368,
+        "transport_potential_change_J": -445.0946850390332
+      }
+    },
+    "K_servo_particles_coarse": {
+      "cell_m": 0.1,
+      "diameter_m": 0.12,
+      "bucket_kg": 0.0,
+      "max_bucket_kg": 0.0,
+      "peak_cutting_N": 152.02711549658446,
+      "mean_cutting_N": 0.30344733632052784,
+      "boundary_work_J": -0.012388365896998769,
+      "active_stock_kg": 110.13870923178781,
+      "fluid_kg": 102.28236269344681,
+      "activated_flux_kg": 788.4278915549937,
+      "mouth_entries": 1,
+      "max_mass_error_kg": 4.729372449219227e-11,
+      "wall_s": 50.04233982786536,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "field_ledger": {
+        "gravity_impulse": [
+          0.0,
+          0.0,
+          -2988.2459617113527
+        ],
+        "support_impulse": [
+          41.19856632342516,
+          -9.319834329675741,
+          2607.380259670616
+        ],
+        "exchange_impulse_on_field": [
+          -45.24184377378008,
+          8.731806676713179,
+          99.70541277881686
+        ],
+        "exited_momentum": [
+          -0.005563932062814088,
+          0.005305944538471604,
+          -0.01876776479871945
+        ],
+        "deposited_momentum": [
+          -1.783793970588542,
+          -0.305756878050068,
+          -240.398607652155
+        ],
+        "gravity_ke_J": 575.0474013989698,
+        "support_dissipation_J": 225.38815534571336,
+        "exchange_dissipation_J": 203.1958505349188,
+        "transport_ke_change_J": -249.0102981280188,
+        "exited_ke_J": 0.051590919197020566,
+        "deposited_ke_J": 84.2643951633841,
+        "transport_potential_change_J": -464.8139710181689
+      }
+    }
+  },
+  "closure": {
+    "K_A_d08": {
+      "field_momentum_residual_kg_m_s": 5.279393825505413e-10,
+      "field_momentum_change_scale_kg_m_s": 273.9534288869236,
+      "field_kinetic_residual_J": -3.979039320256561e-13,
+      "activation_momentum_change_kg_m_s": 1.4219525687218284e-14,
+      "activation_kinetic_change_J": -1.3142149901340512
+    },
+    "K_A_d08_tau10ms": {
+      "field_momentum_residual_kg_m_s": 5.006242452218742e-10,
+      "field_momentum_change_scale_kg_m_s": 376.16314111532415,
+      "field_kinetic_residual_J": -6.821210263296962e-13,
+      "activation_momentum_change_kg_m_s": 3.0203324192600377e-15,
+      "activation_kinetic_change_J": -2.196556117723101
+    },
+    "K_A_d10": {
+      "field_momentum_residual_kg_m_s": 5.022479664171264e-10,
+      "field_momentum_change_scale_kg_m_s": 403.0986763273852,
+      "field_kinetic_residual_J": -3.410605131648481e-13,
+      "activation_momentum_change_kg_m_s": 6.343834181149101e-15,
+      "activation_kinetic_change_J": -2.2509478050233747
+    },
+    "K_A_d12": {
+      "field_momentum_residual_kg_m_s": 2.2712323191354623e-10,
+      "field_momentum_change_scale_kg_m_s": 271.4888678693795,
+      "field_kinetic_residual_J": -2.2737367544323206e-13,
+      "activation_momentum_change_kg_m_s": 1.3770346404230385e-14,
+      "activation_kinetic_change_J": -3.5089885133870204
+    },
+    "K_B_grid10": {
+      "field_momentum_residual_kg_m_s": 2.3422150928155404e-10,
+      "field_momentum_change_scale_kg_m_s": 276.68101937858694,
+      "field_kinetic_residual_J": 1.0231815394945443e-12,
+      "activation_momentum_change_kg_m_s": 1.4251496532274308e-14,
+      "activation_kinetic_change_J": -4.285895915622121
+    },
+    "K_B_grid20": {
+      "field_momentum_residual_kg_m_s": 2.828882057148147e-11,
+      "field_momentum_change_scale_kg_m_s": 142.77774972270325,
+      "field_kinetic_residual_J": 1.1368683772161603e-13,
+      "activation_momentum_change_kg_m_s": 2.842200643301421e-14,
+      "activation_kinetic_change_J": -1.580382525463791
+    },
+    "K_servo_fine": {
+      "field_momentum_residual_kg_m_s": 6.103927166600008e-10,
+      "field_momentum_change_scale_kg_m_s": 167.73512049507522,
+      "field_kinetic_residual_J": -1.7053025658242404e-13,
+      "activation_momentum_change_kg_m_s": 7.191640501203643e-15,
+      "activation_kinetic_change_J": -1.1993639608974365
+    },
+    "K_servo_fine_repeat": {
+      "field_momentum_residual_kg_m_s": 6.103927166600008e-10,
+      "field_momentum_change_scale_kg_m_s": 167.73512049507522,
+      "field_kinetic_residual_J": -1.7053025658242404e-13,
+      "activation_momentum_change_kg_m_s": 7.191640501203643e-15,
+      "activation_kinetic_change_J": -1.1993639608974365
+    },
+    "K_servo_grid_coarse": {
+      "field_momentum_residual_kg_m_s": 1.0877106937401736e-10,
+      "field_momentum_change_scale_kg_m_s": 208.33534841901857,
+      "field_kinetic_residual_J": -1.1368683772161603e-12,
+      "activation_momentum_change_kg_m_s": 3.553147333202946e-15,
+      "activation_kinetic_change_J": -2.3599831819769324
+    },
+    "K_servo_particles_coarse": {
+      "field_momentum_residual_kg_m_s": 2.380767781415224e-10,
+      "field_momentum_change_scale_kg_m_s": 147.15652672400344,
+      "field_kinetic_residual_J": 7.958078640513122e-13,
+      "activation_momentum_change_kg_m_s": 6.944886520547217e-15,
+      "activation_kinetic_change_J": -2.0331808211976035
+    }
+  },
+  "relative_comparisons": [
+    {
+      "left": "K_A_d12",
+      "right": "K_A_d10",
+      "metrics": {
+        "bucket_kg": 0.18682352941176497,
+        "peak_cutting_N": 0.9883458867528232,
+        "mean_cutting_N": 0.9954702514135175,
+        "boundary_work_J": 0.9968012506477496,
+        "active_stock_kg": 0.12606896551724162,
+        "fluid_kg": 0.43283826790455143
+      },
+      "gates": {
+        "bucket_kg": true,
+        "peak_cutting_N": false,
+        "mean_cutting_N": false,
+        "boundary_work_J": false,
+        "active_stock_kg": true,
+        "fluid_kg": false
+      }
+    },
+    {
+      "left": "K_A_d10",
+      "right": "K_A_d08",
+      "metrics": {
+        "bucket_kg": 0.21694117647058817,
+        "peak_cutting_N": 0.8181381231214352,
+        "mean_cutting_N": 0.488130172022902,
+        "boundary_work_J": 0.4402282663500174,
+        "active_stock_kg": 0.05839080459770132,
+        "fluid_kg": 0.06702894379421472
+      },
+      "gates": {
+        "bucket_kg": false,
+        "peak_cutting_N": false,
+        "mean_cutting_N": false,
+        "boundary_work_J": false,
+        "active_stock_kg": true,
+        "fluid_kg": true
+      }
+    },
+    {
+      "left": "K_B_grid20",
+      "right": "K_B_grid10",
+      "metrics": {
+        "bucket_kg": 0.0,
+        "peak_cutting_N": 0.9782945865104277,
+        "mean_cutting_N": 0.9990464063807187,
+        "boundary_work_J": 0.9991900055323313,
+        "active_stock_kg": 0.4444444444444444,
+        "fluid_kg": 0.48976723419428003
+      },
+      "gates": {
+        "bucket_kg": true,
+        "peak_cutting_N": false,
+        "mean_cutting_N": false,
+        "boundary_work_J": false,
+        "active_stock_kg": false,
+        "fluid_kg": false
+      }
+    },
+    {
+      "left": "K_servo_grid_coarse",
+      "right": "K_servo_particles_coarse",
+      "metrics": {
+        "bucket_kg": 1.0,
+        "peak_cutting_N": 0.6325994908702891,
+        "mean_cutting_N": 0.9500120924531696,
+        "boundary_work_J": 0.8970932839845278,
+        "active_stock_kg": 0.06382978723404259,
+        "fluid_kg": 0.3764254483387008
+      },
+      "gates": {
+        "bucket_kg": false,
+        "peak_cutting_N": false,
+        "mean_cutting_N": false,
+        "boundary_work_J": false,
+        "active_stock_kg": true,
+        "fluid_kg": false
+      }
+    },
+    {
+      "left": "K_servo_particles_coarse",
+      "right": "K_servo_fine",
+      "metrics": {
+        "bucket_kg": 1.0,
+        "peak_cutting_N": 0.9883986053928644,
+        "mean_cutting_N": 0.9992834836047216,
+        "boundary_work_J": 1.000075256061612,
+        "active_stock_kg": 0.1300236406619384,
+        "fluid_kg": 0.32234270164087714
+      },
+      "gates": {
+        "bucket_kg": false,
+        "peak_cutting_N": false,
+        "mean_cutting_N": false,
+        "boundary_work_J": false,
+        "active_stock_kg": true,
+        "fluid_kg": false
+      }
+    },
+    {
+      "left": "K_A_d08",
+      "right": "K_A_d08_tau10ms",
+      "metrics": {
+        "bucket_kg": 0.2777777777777777,
+        "peak_cutting_N": 0.199730053761378,
+        "mean_cutting_N": 0.2961195711829901,
+        "boundary_work_J": 0.09743059953344178,
+        "active_stock_kg": 0.05624999999999977,
+        "fluid_kg": 0.013858992160805682
+      },
+      "gates": {
+        "bucket_kg": false,
+        "peak_cutting_N": true,
+        "mean_cutting_N": false,
+        "boundary_work_J": true,
+        "active_stock_kg": true,
+        "fluid_kg": true
+      }
+    }
+  ],
+  "bitwise_repeat": true,
+  "acceptance": {
+    "mass": true,
+    "repeatability": true,
+    "field_momentum_closure": true,
+    "field_kinetic_closure": true,
+    "activation_momentum_conserved": true,
+    "resolution": false,
+    "relocation_energy_budget": false,
+    "total_soil_force": false,
+    "physical_validation": false,
+    "M2_ready": false
+  }
+}
