@@ -1,6 +1,8 @@
 # Development guidance
 
-Read `docs/ARCHITECTURE.md` before changing boundaries or dependencies. `docs/architecture/ACTIVE_SYSTEM.md` is the canonical direction: original WA320-like articulated loader, rigid terrain before granular, scripted scoop before PPO, stable PPO before world models. `extras/komodo` and `extras/legacy_loading` are optional references; active code must not import them. Treat estimates as estimates. Report incomplete physics gates accurately; conversion or algebraic closure is not physical validation.
+Read `docs/ARCHITECTURE.md` before changing boundaries or dependencies. `docs/architecture/ACTIVE_SYSTEM.md` is the canonical direction: CAT CAD-based experimental vehicle, preserved WA320 reference baselines, scripted scoop before PPO, stable PPO before world models. `extras/komodo` and `extras/legacy_loading` are optional references; active code must not import them. Treat estimates as estimates. Report incomplete physics gates accurately; conversion or algebraic closure is not physical validation.
+
+When diagnosing simulation, terrain or loading-controller failures, consult the Aoshima/Servin papers and journals being reproduced before selecting a correction. Cite the relevant method, compare it with the implementation, and distinguish reproduced behavior, approximations and unavailable details. Emulate the supported mechanism; do not tune only for payload.
 
 Track work and defects in GitHub issues assigned to the appropriate milestone. Keep durable design and reproduction instructions in documentation. Publish only project-relevant, sanitized technical information.
 

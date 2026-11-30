@@ -47,3 +47,8 @@ python -m wheel_loader.terrain.aggregate_moments
 The separate material-column analyzer takes a directory containing existing `gravel` and `dry_sand` column recordings. Those contact profiles differ from the loader pile; their results do not validate this scene. Dry sand remains a separate uncalibrated target.
 
 - The separate [multiscale terrain experiment](../experiments/MULTISCALE_TERRAIN_PROTOTYPE.md) adds a continuum bank and active-zone conversion. It does not replace this full-DEM reference path or its controller.
+
+## Force-responsive multiscale scoop experiment
+
+- Separate opt-in [controller comparison](../experiments/CAT_FORCE_SCOOP.md) reuses the existing continuum bank, conservative residual field and active particles with the complete CAT linkage. Commands are bounded wheel torques and cylinder forces; bucket angle is passive.
+- This experimental connection does not change the full-DEM controller or promote material validation/M2 acceptance. See [Aoshima video observations](../experiments/AOSHIMA_VIDEO_OBSERVATIONS.md) for observed actions, tonnes and scale limitations.

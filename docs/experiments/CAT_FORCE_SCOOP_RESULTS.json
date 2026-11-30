@@ -1,0 +1,542 @@
+{
+  "initial_states_bitwise_identical": true,
+  "feedback_repeat_bitwise_identical": true,
+  "cases": {
+    "straight": {
+      "mode": "straight",
+      "settings": {
+        "approach_speed_m_s": 0.25,
+        "penetration_speed_m_s": 0.25,
+        "penetration_m": 1.2,
+        "script_curl_start_m": 0.25,
+        "reverse_m": 1.0,
+        "reverse_speed_m_s": 0.3,
+        "lift_speed_m_s": 0.04,
+        "curl_speed_m_s": 0.05,
+        "force_scale_N": 140000.0,
+        "boom_threshold": 0.1,
+        "boom_gain": 1.0,
+        "curl_threshold": 0.1,
+        "curl_gain": 2.5,
+        "max_dig_s": 15.0,
+        "max_breakout_s": 8.0,
+        "smoothing_s": 0.1
+      },
+      "completed": true,
+      "failure": null,
+      "duration_s": 21.990000000000002,
+      "max_live_particles": 384,
+      "particle_capacity": 384,
+      "final_bucket_kg": 29.16202230250647,
+      "peak_bucket_kg": 29.856356166851864,
+      "minimum_final_hold_kg": 29.16202230250647,
+      "mouth_entries": 65,
+      "final_spilled_exited_kg": 44.48238965779985,
+      "reverse_mouth_exit_events": 0,
+      "reverse_spill_unique_generation_mass_kg": 0,
+      "max_mass_error_kg": 4.05634636990726e-10,
+      "peak_reaction_N": 23887.982294649086,
+      "max_penetration_m": 1.2009674070657477,
+      "peak_cylinder_force_N": 140000.0,
+      "max_wheel_torque_Nm": 1733.751828743391,
+      "signed_mechanical_work_J": 26785.673462873743,
+      "absolute_mechanical_work_J": 42019.21768750758,
+      "peak_closure_m": 0.0018342952016101588,
+      "min_ground_gap_m": 0.005815610973400741,
+      "max_rear_tilt_deg": 0.7124231801904491,
+      "mean_approach_boom_force_N": 49004.14542254276,
+      "mean_dig_boom_force_N": 67605.95888737155,
+      "events": [
+        {
+          "time_s": 3.15,
+          "from_phase": "approach",
+          "to_phase": "dig",
+          "reason": "cutting edge reaches original pile"
+        },
+        {
+          "time_s": 13.85,
+          "from_phase": "dig",
+          "to_phase": "breakout",
+          "reason": "penetration bound"
+        },
+        {
+          "time_s": 16.3,
+          "from_phase": "breakout",
+          "to_phase": "settle",
+          "reason": "clear of original bank and curled"
+        },
+        {
+          "time_s": 16.8,
+          "from_phase": "settle",
+          "to_phase": "reverse",
+          "reason": "settling interval elapsed"
+        },
+        {
+          "time_s": 20.990000000000002,
+          "from_phase": "reverse",
+          "to_phase": "hold",
+          "reason": "measured reverse distance"
+        },
+        {
+          "time_s": 21.990000000000002,
+          "from_phase": "hold",
+          "to_phase": "done",
+          "reason": "payload hold elapsed"
+        }
+      ],
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_s": 466.78858604305424,
+      "acceptance": {
+        "controller_complete": true,
+        "physical_mouth_entry": true,
+        "retained_after_withdrawal": true,
+        "mass": true,
+        "closure": false,
+        "ground_clearance": true,
+        "stability": true,
+        "cylinder_limits": true,
+        "wheel_limits": true,
+        "soil_mechanics": false,
+        "physical_accuracy": false,
+        "M2_ready": false
+      }
+    },
+    "scripted": {
+      "mode": "scripted",
+      "settings": {
+        "approach_speed_m_s": 0.25,
+        "penetration_speed_m_s": 0.25,
+        "penetration_m": 1.2,
+        "script_curl_start_m": 0.25,
+        "reverse_m": 1.0,
+        "reverse_speed_m_s": 0.3,
+        "lift_speed_m_s": 0.04,
+        "curl_speed_m_s": 0.05,
+        "force_scale_N": 140000.0,
+        "boom_threshold": 0.1,
+        "boom_gain": 1.0,
+        "curl_threshold": 0.1,
+        "curl_gain": 2.5,
+        "max_dig_s": 15.0,
+        "max_breakout_s": 8.0,
+        "smoothing_s": 0.1
+      },
+      "completed": true,
+      "failure": null,
+      "duration_s": 12.540000000000001,
+      "max_live_particles": 0,
+      "particle_capacity": 384,
+      "final_bucket_kg": 0.0,
+      "peak_bucket_kg": 0.0,
+      "minimum_final_hold_kg": 0.0,
+      "mouth_entries": 0,
+      "final_spilled_exited_kg": 0.0,
+      "reverse_mouth_exit_events": 0,
+      "reverse_spill_unique_generation_mass_kg": 0,
+      "max_mass_error_kg": 3.637978807091713e-12,
+      "peak_reaction_N": 0.0,
+      "max_penetration_m": 0.8166204704519286,
+      "peak_cylinder_force_N": 58125.78363331816,
+      "max_wheel_torque_Nm": 1421.292866568481,
+      "signed_mechanical_work_J": 18742.204081185704,
+      "absolute_mechanical_work_J": 21781.719320138625,
+      "peak_closure_m": 0.0009176136731761098,
+      "min_ground_gap_m": 0.0396309962478011,
+      "max_rear_tilt_deg": 0.7123164045737773,
+      "mean_approach_boom_force_N": 49004.14542254276,
+      "mean_dig_boom_force_N": 48783.53882193314,
+      "events": [
+        {
+          "time_s": 3.15,
+          "from_phase": "approach",
+          "to_phase": "dig",
+          "reason": "cutting edge reaches original pile"
+        },
+        {
+          "time_s": 5.79,
+          "from_phase": "dig",
+          "to_phase": "breakout",
+          "reason": "measured breakout"
+        },
+        {
+          "time_s": 6.640000000000001,
+          "from_phase": "breakout",
+          "to_phase": "settle",
+          "reason": "clear of original bank and curled"
+        },
+        {
+          "time_s": 7.140000000000001,
+          "from_phase": "settle",
+          "to_phase": "reverse",
+          "reason": "settling interval elapsed"
+        },
+        {
+          "time_s": 11.540000000000001,
+          "from_phase": "reverse",
+          "to_phase": "hold",
+          "reason": "measured reverse distance"
+        },
+        {
+          "time_s": 12.540000000000001,
+          "from_phase": "hold",
+          "to_phase": "done",
+          "reason": "payload hold elapsed"
+        }
+      ],
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_s": 62.890123657882214,
+      "acceptance": {
+        "controller_complete": true,
+        "physical_mouth_entry": false,
+        "retained_after_withdrawal": false,
+        "mass": true,
+        "closure": true,
+        "ground_clearance": true,
+        "stability": true,
+        "cylinder_limits": true,
+        "wheel_limits": true,
+        "soil_mechanics": false,
+        "physical_accuracy": false,
+        "M2_ready": false
+      }
+    },
+    "feedback_a1": {
+      "mode": "feedback",
+      "settings": {
+        "approach_speed_m_s": 0.25,
+        "penetration_speed_m_s": 0.25,
+        "penetration_m": 1.2,
+        "script_curl_start_m": 0.25,
+        "reverse_m": 1.0,
+        "reverse_speed_m_s": 0.3,
+        "lift_speed_m_s": 0.04,
+        "curl_speed_m_s": 0.05,
+        "force_scale_N": 140000.0,
+        "boom_threshold": 0.1,
+        "boom_gain": 1.0,
+        "curl_threshold": 0.1,
+        "curl_gain": 2.5,
+        "max_dig_s": 15.0,
+        "max_breakout_s": 8.0,
+        "smoothing_s": 0.1
+      },
+      "completed": true,
+      "failure": null,
+      "duration_s": 13.43,
+      "max_live_particles": 0,
+      "particle_capacity": 384,
+      "final_bucket_kg": 0.0,
+      "peak_bucket_kg": 0.0,
+      "minimum_final_hold_kg": 0.0,
+      "mouth_entries": 0,
+      "final_spilled_exited_kg": 0.0,
+      "reverse_mouth_exit_events": 0,
+      "reverse_spill_unique_generation_mass_kg": 0,
+      "max_mass_error_kg": 3.637978807091713e-12,
+      "peak_reaction_N": 0.0,
+      "max_penetration_m": 1.1476582931422183,
+      "peak_cylinder_force_N": 56966.12176934043,
+      "max_wheel_torque_Nm": 1640.1495290875396,
+      "signed_mechanical_work_J": 16683.532689422926,
+      "absolute_mechanical_work_J": 19809.468738176936,
+      "peak_closure_m": 0.0008961380688459197,
+      "min_ground_gap_m": 0.0396309962478011,
+      "max_rear_tilt_deg": 0.7123138652353576,
+      "mean_approach_boom_force_N": 49004.14542254276,
+      "mean_dig_boom_force_N": 48494.507091999854,
+      "events": [
+        {
+          "time_s": 3.15,
+          "from_phase": "approach",
+          "to_phase": "dig",
+          "reason": "cutting edge reaches original pile"
+        },
+        {
+          "time_s": 7.2,
+          "from_phase": "dig",
+          "to_phase": "breakout",
+          "reason": "measured curl end"
+        },
+        {
+          "time_s": 7.37,
+          "from_phase": "breakout",
+          "to_phase": "settle",
+          "reason": "clear of original bank and curled"
+        },
+        {
+          "time_s": 7.87,
+          "from_phase": "settle",
+          "to_phase": "reverse",
+          "reason": "settling interval elapsed"
+        },
+        {
+          "time_s": 12.43,
+          "from_phase": "reverse",
+          "to_phase": "hold",
+          "reason": "measured reverse distance"
+        },
+        {
+          "time_s": 13.43,
+          "from_phase": "hold",
+          "to_phase": "done",
+          "reason": "payload hold elapsed"
+        }
+      ],
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_s": 67.60271419514902,
+      "acceptance": {
+        "controller_complete": true,
+        "physical_mouth_entry": false,
+        "retained_after_withdrawal": false,
+        "mass": true,
+        "closure": true,
+        "ground_clearance": true,
+        "stability": true,
+        "cylinder_limits": true,
+        "wheel_limits": true,
+        "soil_mechanics": false,
+        "physical_accuracy": false,
+        "M2_ready": false
+      }
+    },
+    "feedback_a2": {
+      "mode": "feedback",
+      "settings": {
+        "approach_speed_m_s": 0.25,
+        "penetration_speed_m_s": 0.25,
+        "penetration_m": 1.2,
+        "script_curl_start_m": 0.25,
+        "reverse_m": 1.0,
+        "reverse_speed_m_s": 0.3,
+        "lift_speed_m_s": 0.04,
+        "curl_speed_m_s": 0.05,
+        "force_scale_N": 140000.0,
+        "boom_threshold": 0.5,
+        "boom_gain": 1.0,
+        "curl_threshold": 0.4,
+        "curl_gain": 4.0,
+        "max_dig_s": 15.0,
+        "max_breakout_s": 8.0,
+        "smoothing_s": 0.1
+      },
+      "completed": true,
+      "failure": null,
+      "duration_s": 13.530000000000001,
+      "max_live_particles": 147,
+      "particle_capacity": 384,
+      "final_bucket_kg": 38.88269640334196,
+      "peak_bucket_kg": 39.577030267687356,
+      "minimum_final_hold_kg": 38.88269640334196,
+      "mouth_entries": 69,
+      "final_spilled_exited_kg": 31.04428997433608,
+      "reverse_mouth_exit_events": 0,
+      "reverse_spill_unique_generation_mass_kg": 0,
+      "max_mass_error_kg": 5.820766091346741e-11,
+      "peak_reaction_N": 163571.86266343447,
+      "max_penetration_m": 0.533322178733775,
+      "peak_cylinder_force_N": 140000.0,
+      "max_wheel_torque_Nm": 2124.2795876742503,
+      "signed_mechanical_work_J": 20925.27241550106,
+      "absolute_mechanical_work_J": 28827.308097419264,
+      "peak_closure_m": 0.0017676337547221088,
+      "min_ground_gap_m": -0.0038793114222790484,
+      "max_rear_tilt_deg": 0.713202619507573,
+      "mean_approach_boom_force_N": 49004.14542254276,
+      "mean_dig_boom_force_N": 78306.82155537019,
+      "events": [
+        {
+          "time_s": 3.15,
+          "from_phase": "approach",
+          "to_phase": "dig",
+          "reason": "cutting edge reaches original pile"
+        },
+        {
+          "time_s": 6.73,
+          "from_phase": "dig",
+          "to_phase": "breakout",
+          "reason": "measured breakout"
+        },
+        {
+          "time_s": 7.83,
+          "from_phase": "breakout",
+          "to_phase": "settle",
+          "reason": "clear of original bank and curled"
+        },
+        {
+          "time_s": 8.33,
+          "from_phase": "settle",
+          "to_phase": "reverse",
+          "reason": "settling interval elapsed"
+        },
+        {
+          "time_s": 12.530000000000001,
+          "from_phase": "reverse",
+          "to_phase": "hold",
+          "reason": "measured reverse distance"
+        },
+        {
+          "time_s": 13.530000000000001,
+          "from_phase": "hold",
+          "to_phase": "done",
+          "reason": "payload hold elapsed"
+        }
+      ],
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_s": 94.66865957994014,
+      "acceptance": {
+        "controller_complete": true,
+        "physical_mouth_entry": true,
+        "retained_after_withdrawal": true,
+        "mass": true,
+        "closure": false,
+        "ground_clearance": true,
+        "stability": true,
+        "cylinder_limits": true,
+        "wheel_limits": true,
+        "soil_mechanics": false,
+        "physical_accuracy": false,
+        "M2_ready": false
+      }
+    },
+    "feedback_a2_repeat": {
+      "mode": "feedback",
+      "settings": {
+        "approach_speed_m_s": 0.25,
+        "penetration_speed_m_s": 0.25,
+        "penetration_m": 1.2,
+        "script_curl_start_m": 0.25,
+        "reverse_m": 1.0,
+        "reverse_speed_m_s": 0.3,
+        "lift_speed_m_s": 0.04,
+        "curl_speed_m_s": 0.05,
+        "force_scale_N": 140000.0,
+        "boom_threshold": 0.5,
+        "boom_gain": 1.0,
+        "curl_threshold": 0.4,
+        "curl_gain": 4.0,
+        "max_dig_s": 15.0,
+        "max_breakout_s": 8.0,
+        "smoothing_s": 0.1
+      },
+      "completed": true,
+      "failure": null,
+      "duration_s": 13.530000000000001,
+      "max_live_particles": 147,
+      "particle_capacity": 384,
+      "final_bucket_kg": 38.88269640334196,
+      "peak_bucket_kg": 39.577030267687356,
+      "minimum_final_hold_kg": 38.88269640334196,
+      "mouth_entries": 69,
+      "final_spilled_exited_kg": 31.04428997433608,
+      "reverse_mouth_exit_events": 0,
+      "reverse_spill_unique_generation_mass_kg": 0,
+      "max_mass_error_kg": 5.820766091346741e-11,
+      "peak_reaction_N": 163571.86266343447,
+      "max_penetration_m": 0.533322178733775,
+      "peak_cylinder_force_N": 140000.0,
+      "max_wheel_torque_Nm": 2124.2795876742503,
+      "signed_mechanical_work_J": 20925.27241550106,
+      "absolute_mechanical_work_J": 28827.308097419264,
+      "peak_closure_m": 0.0017676337547221088,
+      "min_ground_gap_m": -0.0038793114222790484,
+      "max_rear_tilt_deg": 0.713202619507573,
+      "mean_approach_boom_force_N": 49004.14542254276,
+      "mean_dig_boom_force_N": 78306.82155537019,
+      "events": [
+        {
+          "time_s": 3.15,
+          "from_phase": "approach",
+          "to_phase": "dig",
+          "reason": "cutting edge reaches original pile"
+        },
+        {
+          "time_s": 6.73,
+          "from_phase": "dig",
+          "to_phase": "breakout",
+          "reason": "measured breakout"
+        },
+        {
+          "time_s": 7.83,
+          "from_phase": "breakout",
+          "to_phase": "settle",
+          "reason": "clear of original bank and curled"
+        },
+        {
+          "time_s": 8.33,
+          "from_phase": "settle",
+          "to_phase": "reverse",
+          "reason": "settling interval elapsed"
+        },
+        {
+          "time_s": 12.530000000000001,
+          "from_phase": "reverse",
+          "to_phase": "hold",
+          "reason": "measured reverse distance"
+        },
+        {
+          "time_s": 13.530000000000001,
+          "from_phase": "hold",
+          "to_phase": "done",
+          "reason": "payload hold elapsed"
+        }
+      ],
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_s": 94.67875112802722,
+      "acceptance": {
+        "controller_complete": true,
+        "physical_mouth_entry": true,
+        "retained_after_withdrawal": true,
+        "mass": true,
+        "closure": false,
+        "ground_clearance": true,
+        "stability": true,
+        "cylinder_limits": true,
+        "wheel_limits": true,
+        "soil_mechanics": false,
+        "physical_accuracy": false,
+        "M2_ready": false
+      }
+    }
+  },
+  "interpretation": "Exploratory finite-actuator controller test on a small uncalibrated gravel bank; not paper-scale or M2 acceptance."
+}
