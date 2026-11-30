@@ -197,7 +197,7 @@ Then, from the repository root (set `PYTHONPATH=src`):
 .venv/bin/python scripts/run_backend_benchmark.py --backend native --output outputs/wa320/backend_benchmark/native_repeat
 .venv/bin/python scripts/run_backend_benchmark.py --backend mjwarp --output outputs/wa320/backend_benchmark/mjwarp
 .venv/bin/python scripts/run_backend_benchmark.py --backend mjwarp --output outputs/wa320/backend_benchmark/mjwarp_repeat
-.local/komodo-isaacsim/bin/python scripts/run_physx_backend_benchmark.py --usd outputs/wa320/mechanical_correction/release_nominal/wa320_newton.usda --lab-site-packages .venv/lib/python3.12/site-packages --output outputs/wa320/backend_benchmark/physx
+"${ISAAC_SIM_PYTHON}" scripts/run_physx_backend_benchmark.py --usd outputs/wa320/mechanical_correction/release_nominal/wa320_newton.usda --lab-site-packages .venv/lib/python3.12/site-packages --output outputs/wa320/backend_benchmark/physx
 ```
 
 Run the last command once more with output `outputs/wa320/backend_benchmark/physx_repeat`.

@@ -75,7 +75,7 @@ Future world models and attack-pose planners consume recorded state/action/pile 
 - Batch tests verify reset isolation and profile throughput/memory at increasing environment counts.
 - Import/dependency checks prevent ROS and simulator dependencies leaking into pure modules.
 
-Simulator checks apply to their specific asset/backend only. Archived Komodo and rail-loader results do not validate the active WA320 model.
+Simulator checks apply to their specific asset/backend only. Archived rail-loader results do not validate the active WA320 model.
 
 ## Upstream references
 

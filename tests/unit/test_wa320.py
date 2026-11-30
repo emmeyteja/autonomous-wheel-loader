@@ -164,13 +164,12 @@ def test_commands_and_terrain_fail_explicitly(p):
         select_terrain(height=-1)
 
 
-def test_registry_references_require_opt_in_and_do_not_import_archive():
+def test_registry_rejects_unknown_models_and_does_not_import_archive():
     with pytest.raises(ValueError):
-        select_vehicle("komodo")
-    assert not select_vehicle("komodo", allow_reference=True).active
+        select_vehicle("removed_reference")
     assert select_vehicle(root=ROOT).parameters["vehicle"]["wheelbase"] == 3.03
     assert not any(
-        name.startswith(("komodo_reference", "wheel_loader_rl", "isaaclab", "isaacsim"))
+        name.startswith(("wheel_loader_rl", "isaaclab", "isaacsim"))
         for name in sys.modules
     )
     for path in (ROOT / "src/wheel_loader").rglob("*.py"):
@@ -185,7 +184,7 @@ def test_registry_references_require_opt_in_and_do_not_import_archive():
             for alias in n.names
         ]
         assert not any(
-            n.startswith(("komodo_reference", "wheel_loader_rl", "extras"))
+            n.startswith(("wheel_loader_rl", "extras"))
             for n in imports
         )
 

@@ -1,4 +1,4 @@
-"""Generate original parametric geometry; no Komodo, third-party CAD or mesh inputs.
+"""Generate original parametric geometry; no third-party CAD or mesh inputs.
 
 URDF is a tree plus an explicit closure sidecar. Import integration must add
 that closure; the bare URDF must never be called a complete Z-bar dynamics model.

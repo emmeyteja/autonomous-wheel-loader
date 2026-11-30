@@ -1,6 +1,6 @@
 # WA320 foundation validation
 
-Original estimated primitive model; a physical foundation experiment, not a calibrated WA320 digital twin. Configuration: `configs/vehicle/wa320.yaml`. Portable assets: `assets/wheel_loader/wa320/usd/`. No Komodo inputs or dependencies.
+Original estimated primitive model; a physical foundation experiment, not a calibrated WA320 digital twin. Configuration: `configs/vehicle/wa320.yaml`. Portable assets: `assets/wheel_loader/wa320/usd/`.
 
 ## Passed
 

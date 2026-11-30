@@ -1,6 +1,6 @@
 # WA320-like kinematics
 
-Original primitive geometry; no Komodo geometry and no manufacturer CAD. The architecture follows Aoshima's WA320-7 description. All unmeasured pivots and limits are explicitly estimated in `configs/vehicle/wa320.yaml`.
+Original primitive geometry; no manufacturer CAD. The architecture follows Aoshima's WA320-7 description. All unmeasured pivots and limits are explicitly estimated in `configs/vehicle/wa320.yaml`.
 
 ## Chassis and wheels
 

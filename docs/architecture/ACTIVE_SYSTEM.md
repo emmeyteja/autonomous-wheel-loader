@@ -1,12 +1,12 @@
 # Active wheel-loader system
 
 - Active package: `src/wheel_loader`; CAT CAD-based vehicle is the primary experimental vehicle. Original WA320 implementations and command defaults remain preserved reference baselines.
-- Archive: `extras/komodo` and `extras/legacy_loading`; neither is required by active installation, model generation, validation or the training entry point.
+- Archive: `extras/legacy_loading`; it is not required by active installation, model generation, validation or the training entry point.
 - Vehicle geometry and parameters live in `vehicle/`; SI commands and wheel references in `control/`; terrain geometry/selection in `terrain/`.
 - Simulator-specific conversion, scene setup, stepping and state extraction live in `environment/simulation/`. No Isaac/ROS imports in domain logic.
 - `evaluation/` owns repeatable checks. `training/` selects the vehicle and enforces prerequisites; foundation mode currently performs geometry validation, not learning.
 - Diagnostic wheel/bucket contact sensors and full V-cycle motion rehearsals, with an optional immovable rigid-pile contact test, are implemented. An experimental deterministic material scoop now couples coarse free grains to the v1 loader in the existing native CPU diagnostic path; [M2 acceptance is incomplete](../experiments/M2_SCRIPTED_SCOOP.md). Policy observations, rewards and learned policies remain deferred. Do not create substitute implementations that imply these work already.
-- Default: WA320 plus rigid pile. Registry exposes Komodo reference metadata only with explicit opt-in, never importing its implementation.
+- Default foundation checks: WA320 plus rigid pile. CAT experimental commands remain separate from these preserved defaults.
 - The opt-in [CAD vehicle prototype](../simulation/CAT_PROTOTYPE.md) is the primary development vehicle. Its code is published separately; external assets remain local, physics are uncalibrated, and scoop acceptance is incomplete. WA320 commands retain their existing defaults for reproducibility.
 - Separate [multiscale single-tool prototype](../experiments/MULTISCALE_TERRAIN_PROTOTYPE.md): resting bank/active wedge exchange and native active particles are implemented; fluid reaction and aggregate strength remain incomplete. Full-DEM references and mechanics diagnostics are preserved. No production terrain/training backend is enabled.
 - Optional Autoware adapters remain outside the core. Match units, frames and semantics; an articulation angle is not an Ackermann tire angle. Lift/curl need loader-specific contracts.

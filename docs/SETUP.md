@@ -1,7 +1,7 @@
 # Run the active foundation
 
 - Python 3.12. Install the core and test tools with `pip install -e ".[dev]"`.
-- No Komodo checkout, ROS, TensorFlow, Isaac or GPU is required for geometry validation.
+- No ROS, TensorFlow, Isaac or GPU is required for geometry validation.
 
 ```bash
 python train.py --vehicle wa320
@@ -9,7 +9,7 @@ python scripts/build_wa320.py
 python -m pytest tests/unit -q
 ```
 
-`train.py` currently defaults to foundation geometry validation. It does not train a policy; `--mode ppo` fails with the prerequisite gate. `--vehicle komodo --allow-reference` reports archive metadata only.
+`train.py` currently defaults to foundation geometry validation. It does not train a policy; `--mode ppo` fails with the prerequisite gate.
 
 ## Use the committed model
 
@@ -75,7 +75,7 @@ The Newton fixture passes closure, six driven-joint stop challenges, sampled sel
 
 - [Parameter/calibration status](calibration/WA320.md).
 - [Validation record](experiments/WA320_FOUNDATION.md).
-- Previous particle demos and Komodo tools: `extras/legacy_loading` and `extras/komodo`.
+- Previous particle demos: `extras/legacy_loading`.
 
 ## Full V-cycle motion rehearsal
 

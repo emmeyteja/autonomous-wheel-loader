@@ -5,7 +5,7 @@
 - `wa320.xacro`: wrapper expanding the generated tree. Parameters are edited in YAML, not duplicated in Xacro.
 - `closure.json`: mandatory passive rod-to-bucket and five cylinder-tip closures, added by the supported conversion integration.
 - `usd/wa320.usda` and `usd/wa320_fixed.usda`: portable PhysX assets with the passive closure and explicit tire contact hulls; floating driving model and suspended fixture respectively.
-- No external CAD or mesh assets. No Komodo geometry. This is not a manufacturer model.
+- No external CAD or mesh assets. This is not a manufacturer model.
 - Bucket capacity is reference metadata; compound-box shell geometry is not verified to hold 3 m³.
 - USD conversion and validation instructions: [setup](../../../docs/SETUP.md).
 - Tires use original generated meshes: rounded sidewalls, chevron lugs, yellow rims, hubs and bolts. Regenerate OBJ visuals with the same build command; no external assets are required.
