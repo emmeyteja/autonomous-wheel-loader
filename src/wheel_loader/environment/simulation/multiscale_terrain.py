@@ -122,6 +122,10 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
         from .cat_prototype.force_scoop import CatScoopMotion
         m.hfield_data[:]=bank.height.ravel()/3.
         cat_motion=CatScoopMotion(m,d,tool,bank,int(v[0]),cat_options)
+    birth_guard=None
+    if options.get('collision_safe_births'):
+        from .particle_birth import BirthContactGuard
+        birth_guard=BirthContactGuard(m)
     initial_pool=d.qpos.copy();rows=[];states=[];velocities=[];heights=[];fluids=[];masks=[];ledgers=[];wedges=[]
     maxwarnings=np.zeros(len(d.warning),int);spawned=deposited=0;force=np.zeros(6);start=time.monotonic();wedge=None
     # A fixed global HCP candidate lattice; particles are born at rest where
@@ -242,6 +246,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                 bank.advect_fluid(u,dt*cadence,wedge,transport=options.get("fluid_transport",True),return_to_bank=options.get("fluid_return",True))
                 if transition:transition.end("fluid_transport_and_return",before,live)
             if wedge is not None and np.any(~live):
+                if birth_guard is not None:m.hfield_data[:]=bank.height.ravel()/3.
                 mask=wedge.contains(candidates)&(candidates[:,2]-r>bank.surface(candidates[:,:2])+.002)
                 # Stay within the former bank envelope and strictly ahead of the
                 # cutting edge. No candidate starts inside an existing bucket.
@@ -252,6 +257,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
                     if not len(pool):break
                     if occupied and np.min(np.linalg.norm(np.asarray(occupied)-point,axis=1))<diameter*1.001:continue
                     i=pool[0]
+                    if birth_guard is not None and not birth_guard.allows(d,int(bodies[i]),int(geoms[i]),int(q[i]),point,15 if cat_motion is not None else 7):continue
                     before=transition.begin(live) if transition else None
                     if not bank.withdraw_fluid(point,particle_mass[i],r):continue
                     d.qpos[q[i]:q[i]+7]=[*point,1,0,0,0];d.qvel[v[i]:v[i]+6]=0
@@ -334,6 +340,7 @@ def run(output,kind='bucket',cell=.1,diameter=.08,capacity=384,duration=5.,penet
     if audit is not None:
         result['validation']=audit.save(output)
         result['limitations'][1]='Weight-supported aggregate Mohr-Coulomb projection enabled only when requested. No solved confinement/stress or dilatant volume flow; native particle-bank tangential friction disabled in validation mode to avoid counting bank shear twice. Tool reaction remains resolved-contact only.'
+    if birth_guard is not None:result['birth_contact_guard']=birth_guard.summary()
     if cat_motion is not None:
         result['cat_scoop']=cat_motion.save(output)
         result['requested_duration_s']=requested_duration

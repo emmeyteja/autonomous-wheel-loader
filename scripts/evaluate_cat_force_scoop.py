@@ -10,12 +10,15 @@ CASES=[('straight','straight',{}),('scripted','scripted',{}),
 
 
 def run_case(args):
-    root,name,mode,settings,duration=args
+    root,name,mode,settings,duration,safe_births=args
     from wheel_loader.environment.simulation.multiscale_terrain import run
     output=root/name
-    if (output/'result.json').exists():return name
+    if (output/'result.json').exists():
+        recorded=json.loads((output/'result.json').read_text())
+        if bool(recorded.get('birth_contact_guard'))!=safe_births:raise ValueError('Birth policy differs; select a fresh output directory')
+        return name
     with (root/(name+'.log')).open('w') as log,contextlib.redirect_stdout(log):
-        run(output,duration=duration,diagnostics=dict(conservative_field=True,cat_controller=dict(mode=mode,settings=settings)))
+        run(output,duration=duration,diagnostics=dict(conservative_field=True,collision_safe_births=safe_births,cat_controller=dict(mode=mode,settings=settings)))
     return name
 
 
@@ -84,10 +87,11 @@ def analyze(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=Path('outputs/cat_force_scoop/comparison_v2'))
     p.add_argument('--run',action='store_true');p.add_argument('--duration',type=float,default=40.);p.add_argument('--workers',type=int,default=3)
+    p.add_argument('--collision-safe-births',action='store_true',help='Reject native-contact overlaps before withdrawing particle mass')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     if a.run:
         with ProcessPoolExecutor(max_workers=a.workers) as pool:
-            for name in pool.map(run_case,[(a.output,*c,a.duration) for c in CASES]):print('completed',name,flush=True)
+            for name in pool.map(run_case,[(a.output,*c,a.duration,a.collision_safe_births) for c in CASES]):print('completed',name,flush=True)
     analyze(a.output)
 
 if __name__=='__main__':main()

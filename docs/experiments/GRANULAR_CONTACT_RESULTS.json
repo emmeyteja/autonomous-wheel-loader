@@ -1,0 +1,2295 @@
+{
+  "cases": {
+    "ground_2000us_r0": {
+      "kind": "ground",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.6873199999999986,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.6873199999999986,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 294.0040330612246,
+      "max_overlap_m": 0.002935489498581259,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.27222487432969733,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.005050964024334859,
+      "final_kinetic_J": 6.243140337789463e-25,
+      "final_max_speed_m_s": 1.341011100593614e-12,
+      "max_vertical_velocity_m_s": 0.14206660296105356,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "ground_2000us_r1": {
+      "kind": "ground",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.6873199999999986,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.6873199999999986,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 294.0040330612246,
+      "max_overlap_m": 0.002935489498581259,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.27222487432969733,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.005050964024334859,
+      "final_kinetic_J": 6.243140337789463e-25,
+      "final_max_speed_m_s": 1.341011100593614e-12,
+      "max_vertical_velocity_m_s": 0.14206660296105356,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "ground_2000us_r2": {
+      "kind": "ground",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.6873199999999986,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.6873199999999986,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 294.0040330612246,
+      "max_overlap_m": 0.002935489498581259,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.27222487432969733,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.005050964024334859,
+      "final_kinetic_J": 6.243140337789463e-25,
+      "final_max_speed_m_s": 1.341011100593614e-12,
+      "max_vertical_velocity_m_s": 0.14206660296105356,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "ground_1000us_r0": {
+      "kind": "ground",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17500000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.7069400000000061,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.7069400000000061,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 316.3945066219246,
+      "max_overlap_m": 0.004684251485105713,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.2722248743297749,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.005004383768773296,
+      "final_kinetic_J": 2.3072802031075584e-25,
+      "final_max_speed_m_s": 8.152315785750899e-13,
+      "max_vertical_velocity_m_s": 0.2200964649586052,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "ground_1000us_r1": {
+      "kind": "ground",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17500000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.7069400000000061,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.7069400000000061,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 316.3945066219246,
+      "max_overlap_m": 0.004684251485105713,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.2722248743297749,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.005004383768773296,
+      "final_kinetic_J": 2.3072802031075584e-25,
+      "final_max_speed_m_s": 8.152315785750899e-13,
+      "max_vertical_velocity_m_s": 0.2200964649586052,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "ground_1000us_r2": {
+      "kind": "ground",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17500000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.7069400000000061,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.7069400000000061,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 316.3945066219246,
+      "max_overlap_m": 0.004684251485105713,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.2722248743297749,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.005004383768773296,
+      "final_kinetic_J": 2.3072802031075584e-25,
+      "final_max_speed_m_s": 8.152315785750899e-13,
+      "max_vertical_velocity_m_s": 0.2200964649586052,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "ground_500us_r0": {
+      "kind": "ground",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17500000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.7118449999999954,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.7118449999999954,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 308.48962943398504,
+      "max_overlap_m": 0.004956589739538574,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.27222487432948583,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0025620721384256306,
+      "final_kinetic_J": 1.603547545315448e-25,
+      "final_max_speed_m_s": 6.796287538782812e-13,
+      "max_vertical_velocity_m_s": 0.23018110041796727,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "ground_500us_r1": {
+      "kind": "ground",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17500000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.7118449999999954,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.7118449999999954,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 308.48962943398504,
+      "max_overlap_m": 0.004956589739538574,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.27222487432948583,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0025620721384256306,
+      "final_kinetic_J": 1.603547545315448e-25,
+      "final_max_speed_m_s": 6.796287538782812e-13,
+      "max_vertical_velocity_m_s": 0.23018110041796727,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "ground_500us_r2": {
+      "kind": "ground",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17500000000000013,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 1.7118449999999954,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 1.7118449999999954,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 308.48962943398504,
+      "max_overlap_m": 0.004956589739538574,
+      "initial_energy_J": 1.2941688897533767,
+      "final_energy_J": 0.27222487432948583,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0025620721384256306,
+      "final_kinetic_J": 1.603547545315448e-25,
+      "final_max_speed_m_s": 6.796287538782812e-13,
+      "max_vertical_velocity_m_s": 0.23018110041796727,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_2000us_r0": {
+      "kind": "pair",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000003,
+      "first_separation_s": 0.08000000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.15838389505039874,
+      "normal_restitution_ratio": 0.07919194752519937,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.15838389505039874,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.07919194752519937,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.0032593907828283447,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.004354420784687896,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.002169249658778571,
+      "final_kinetic_J": 0.004354420784687896,
+      "final_max_speed_m_s": 0.07919194752519937,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_2000us_r1": {
+      "kind": "pair",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000003,
+      "first_separation_s": 0.08000000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.15838389505039874,
+      "normal_restitution_ratio": 0.07919194752519937,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.15838389505039874,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.07919194752519937,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.0032593907828283447,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.004354420784687896,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.002169249658778571,
+      "final_kinetic_J": 0.004354420784687896,
+      "final_max_speed_m_s": 0.07919194752519937,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_2000us_r2": {
+      "kind": "pair",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000003,
+      "first_separation_s": 0.08000000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.15838389505039874,
+      "normal_restitution_ratio": 0.07919194752519937,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.15838389505039874,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.07919194752519937,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.0032593907828283447,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.004354420784687896,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.002169249658778571,
+      "final_kinetic_J": 0.004354420784687896,
+      "final_max_speed_m_s": 0.07919194752519937,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_1000us_r0": {
+      "kind": "pair",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000004,
+      "first_separation_s": 0.08100000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.21600999335805726,
+      "normal_restitution_ratio": 0.10800499667902863,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.21600999335805726,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.10800499667902863,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.0045863162378856764,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.00809945959356706,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0018496725912958071,
+      "final_kinetic_J": 0.00809945959356706,
+      "final_max_speed_m_s": 0.10800499667902863,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_1000us_r1": {
+      "kind": "pair",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000004,
+      "first_separation_s": 0.08100000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.21600999335805726,
+      "normal_restitution_ratio": 0.10800499667902863,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.21600999335805726,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.10800499667902863,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.0045863162378856764,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.00809945959356706,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0018496725912958071,
+      "final_kinetic_J": 0.00809945959356706,
+      "final_max_speed_m_s": 0.10800499667902863,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_1000us_r2": {
+      "kind": "pair",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000004,
+      "first_separation_s": 0.08100000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.21600999335805726,
+      "normal_restitution_ratio": 0.10800499667902863,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.21600999335805726,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.10800499667902863,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.0045863162378856764,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.00809945959356706,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0018496725912958071,
+      "final_kinetic_J": 0.00809945959356706,
+      "final_max_speed_m_s": 0.10800499667902863,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_500us_r0": {
+      "kind": "pair",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000004,
+      "first_separation_s": 0.08150000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.2436479104944029,
+      "normal_restitution_ratio": 0.12182395524720145,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.2436479104944029,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.12182395524720145,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.005239700052701149,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.010304661700165784,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0011474256352485852,
+      "final_kinetic_J": 0.010304661700165784,
+      "final_max_speed_m_s": 0.12182395524720145,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_500us_r1": {
+      "kind": "pair",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000004,
+      "first_separation_s": 0.08150000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.2436479104944029,
+      "normal_restitution_ratio": 0.12182395524720145,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.2436479104944029,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.12182395524720145,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.005239700052701149,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.010304661700165784,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0011474256352485852,
+      "final_kinetic_J": 0.010304661700165784,
+      "final_max_speed_m_s": 0.12182395524720145,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "pair_500us_r2": {
+      "kind": "pair",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 2,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.05000000000000004,
+      "first_separation_s": 0.08150000000000006,
+      "incoming_speed_m_s": 2.0,
+      "outgoing_speed_m_s": 0.2436479104944029,
+      "normal_restitution_ratio": 0.12182395524720145,
+      "normal_approach_speed_m_s": 2.0,
+      "normal_separation_speed_m_s": 0.2436479104944029,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.12182395524720145,
+      "restitution_definition": "Relative X speed ratio",
+      "peak_contact_force_N": 166.5699927091223,
+      "max_overlap_m": 0.005239700052701149,
+      "initial_energy_J": 0.6943338643453922,
+      "final_energy_J": 0.010304661700165784,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0011474256352485852,
+      "final_kinetic_J": 0.010304661700165784,
+      "final_max_speed_m_s": 0.12182395524720145,
+      "max_vertical_velocity_m_s": 0.0,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_2000us_r0": {
+      "kind": "bed",
+      "dt_s": 0.002,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09000000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8632799999999998,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8632799999999998,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 207.06455616890585,
+      "max_overlap_m": 0.0022519263982786406,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.404237079504185,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.17651331130280923,
+      "final_kinetic_J": 1.3190774049745706e-05,
+      "final_max_speed_m_s": 0.001355515028105903,
+      "max_vertical_velocity_m_s": 0.08742302920450196,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_2000us_r1": {
+      "kind": "bed",
+      "dt_s": 0.002,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09000000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8632799999999998,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8632799999999998,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 207.06455616890585,
+      "max_overlap_m": 0.0022519263982786406,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.404237079504185,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.17651331130280923,
+      "final_kinetic_J": 1.3190774049745706e-05,
+      "final_max_speed_m_s": 0.001355515028105903,
+      "max_vertical_velocity_m_s": 0.08742302920450196,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_2000us_r2": {
+      "kind": "bed",
+      "dt_s": 0.002,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09000000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8632799999999998,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8632799999999998,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 207.06455616890585,
+      "max_overlap_m": 0.0022519263982786406,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.404237079504185,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.17651331130280923,
+      "final_kinetic_J": 1.3190774049745706e-05,
+      "final_max_speed_m_s": 0.001355515028105903,
+      "max_vertical_velocity_m_s": 0.08742302920450196,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_1000us_r0": {
+      "kind": "bed",
+      "dt_s": 0.001,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09000000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8730899999999993,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8730899999999993,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 220.04548934197086,
+      "max_overlap_m": 0.002886687006211773,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.43217228396585,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.11925481415189765,
+      "final_kinetic_J": 1.3087552961471966e-05,
+      "final_max_speed_m_s": 0.0013500950504563417,
+      "max_vertical_velocity_m_s": 0.09860077822225641,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_1000us_r1": {
+      "kind": "bed",
+      "dt_s": 0.001,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09000000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8730899999999993,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8730899999999993,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 220.04548934197086,
+      "max_overlap_m": 0.002886687006211773,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.43217228396585,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.11925481415189765,
+      "final_kinetic_J": 1.3087552961471966e-05,
+      "final_max_speed_m_s": 0.0013500950504563417,
+      "max_vertical_velocity_m_s": 0.09860077822225641,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_1000us_r2": {
+      "kind": "bed",
+      "dt_s": 0.001,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09000000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8730899999999993,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8730899999999993,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 220.04548934197086,
+      "max_overlap_m": 0.002886687006211773,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.43217228396585,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.11925481415189765,
+      "final_kinetic_J": 1.3087552961471966e-05,
+      "final_max_speed_m_s": 0.0013500950504563417,
+      "max_vertical_velocity_m_s": 0.09860077822225641,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_500us_r0": {
+      "kind": "bed",
+      "dt_s": 0.0005,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09050000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8829000000000033,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8829000000000033,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 223.00770637690033,
+      "max_overlap_m": 0.003179847571476699,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.436633669866083,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0701967911767376,
+      "final_kinetic_J": 1.3069866489480774e-05,
+      "final_max_speed_m_s": 0.0013484079742374737,
+      "max_vertical_velocity_m_s": 0.11895329621828808,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_500us_r1": {
+      "kind": "bed",
+      "dt_s": 0.0005,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09050000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8829000000000033,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8829000000000033,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 223.00770637690033,
+      "max_overlap_m": 0.003179847571476699,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.436633669866083,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0701967911767376,
+      "final_kinetic_J": 1.3069866489480774e-05,
+      "final_max_speed_m_s": 0.0013484079742374737,
+      "max_vertical_velocity_m_s": 0.11895329621828808,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bed_500us_r2": {
+      "kind": "bed",
+      "dt_s": 0.0005,
+      "duration_s": 6.0,
+      "particle_count": 50,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.09050000000000007,
+      "first_separation_s": null,
+      "incoming_speed_m_s": 0.8829000000000033,
+      "outgoing_speed_m_s": null,
+      "normal_restitution_ratio": 0.0,
+      "normal_approach_speed_m_s": 0.8829000000000033,
+      "normal_separation_speed_m_s": null,
+      "sustained_contact_without_separation": true,
+      "restitution_ratio": null,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 223.00770637690033,
+      "max_overlap_m": 0.003179847571476699,
+      "initial_energy_J": 41.7343255842085,
+      "final_energy_J": 22.436633669866083,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.0701967911767376,
+      "final_kinetic_J": 1.3069866489480774e-05,
+      "final_max_speed_m_s": 0.0013484079742374737,
+      "max_vertical_velocity_m_s": 0.11895329621828808,
+      "contact_parameters": {
+        "friction": [
+          0.5,
+          0.5,
+          0.001,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_2000us_r0": {
+      "kind": "bucket",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25000000000000017,
+      "incoming_speed_m_s": 1.6873199999999986,
+      "outgoing_speed_m_s": 0.08685755044782612,
+      "normal_restitution_ratio": 0.17060959839165513,
+      "normal_approach_speed_m_s": 1.6198232821144714,
+      "normal_separation_speed_m_s": 0.2763573996270026,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.05147663184684955,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 311.8031955819645,
+      "max_overlap_m": 0.0039138628272077924,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.034890528279349,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.007880385180929927,
+      "final_kinetic_J": 3.964495549452611e-12,
+      "final_max_speed_m_s": 2.8131263331186443e-06,
+      "max_vertical_velocity_m_s": 0.1293290540775023,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_2000us_r1": {
+      "kind": "bucket",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25000000000000017,
+      "incoming_speed_m_s": 1.6873199999999986,
+      "outgoing_speed_m_s": 0.08685755044782612,
+      "normal_restitution_ratio": 0.17060959839165513,
+      "normal_approach_speed_m_s": 1.6198232821144714,
+      "normal_separation_speed_m_s": 0.2763573996270026,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.05147663184684955,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 311.8031955819645,
+      "max_overlap_m": 0.0039138628272077924,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.034890528279349,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.007880385180929927,
+      "final_kinetic_J": 3.964495549452611e-12,
+      "final_max_speed_m_s": 2.8131263331186443e-06,
+      "max_vertical_velocity_m_s": 0.1293290540775023,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_2000us_r2": {
+      "kind": "bucket",
+      "dt_s": 0.002,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25000000000000017,
+      "incoming_speed_m_s": 1.6873199999999986,
+      "outgoing_speed_m_s": 0.08685755044782612,
+      "normal_restitution_ratio": 0.17060959839165513,
+      "normal_approach_speed_m_s": 1.6198232821144714,
+      "normal_separation_speed_m_s": 0.2763573996270026,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.05147663184684955,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 311.8031955819645,
+      "max_overlap_m": 0.0039138628272077924,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.034890528279349,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.007880385180929927,
+      "final_kinetic_J": 3.964495549452611e-12,
+      "final_max_speed_m_s": 2.8131263331186443e-06,
+      "max_vertical_velocity_m_s": 0.1293290540775023,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_1000us_r0": {
+      "kind": "bucket",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25100000000000017,
+      "incoming_speed_m_s": 1.697130000000006,
+      "outgoing_speed_m_s": 0.08705683640403034,
+      "normal_restitution_ratio": 0.17061509371606742,
+      "normal_approach_speed_m_s": 1.6292408593360597,
+      "normal_separation_speed_m_s": 0.27797308190166803,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.051296504336161654,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 302.9081436199165,
+      "max_overlap_m": 0.004433297154718997,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.0348905282740235,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.004346113437272869,
+      "final_kinetic_J": 3.9795485325397544e-12,
+      "final_max_speed_m_s": 2.818461053448878e-06,
+      "max_vertical_velocity_m_s": 0.13041868479989618,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_1000us_r1": {
+      "kind": "bucket",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25100000000000017,
+      "incoming_speed_m_s": 1.697130000000006,
+      "outgoing_speed_m_s": 0.08705683640403034,
+      "normal_restitution_ratio": 0.17061509371606742,
+      "normal_approach_speed_m_s": 1.6292408593360597,
+      "normal_separation_speed_m_s": 0.27797308190166803,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.051296504336161654,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 302.9081436199165,
+      "max_overlap_m": 0.004433297154718997,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.0348905282740235,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.004346113437272869,
+      "final_kinetic_J": 3.9795485325397544e-12,
+      "final_max_speed_m_s": 2.818461053448878e-06,
+      "max_vertical_velocity_m_s": 0.13041868479989618,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_1000us_r2": {
+      "kind": "bucket",
+      "dt_s": 0.001,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25100000000000017,
+      "incoming_speed_m_s": 1.697130000000006,
+      "outgoing_speed_m_s": 0.08705683640403034,
+      "normal_restitution_ratio": 0.17061509371606742,
+      "normal_approach_speed_m_s": 1.6292408593360597,
+      "normal_separation_speed_m_s": 0.27797308190166803,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.051296504336161654,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 302.9081436199165,
+      "max_overlap_m": 0.004433297154718997,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.0348905282740235,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.004346113437272869,
+      "final_kinetic_J": 3.9795485325397544e-12,
+      "final_max_speed_m_s": 2.818461053448878e-06,
+      "max_vertical_velocity_m_s": 0.13041868479989618,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_500us_r0": {
+      "kind": "bucket",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25150000000000017,
+      "incoming_speed_m_s": 1.7020349999999955,
+      "outgoing_speed_m_s": 0.08785719795894283,
+      "normal_restitution_ratio": 0.17238414600155516,
+      "normal_approach_speed_m_s": 1.6339496479468338,
+      "normal_separation_speed_m_s": 0.28166701467085664,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.051618913805499336,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 293.83215861822146,
+      "max_overlap_m": 0.004695751736886633,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.034890528271338,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.00223994262775129,
+      "final_kinetic_J": 3.9855178152996325e-12,
+      "final_max_speed_m_s": 2.820573752369209e-06,
+      "max_vertical_velocity_m_s": 0.13279634392595469,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_500us_r1": {
+      "kind": "bucket",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25150000000000017,
+      "incoming_speed_m_s": 1.7020349999999955,
+      "outgoing_speed_m_s": 0.08785719795894283,
+      "normal_restitution_ratio": 0.17238414600155516,
+      "normal_approach_speed_m_s": 1.6339496479468338,
+      "normal_separation_speed_m_s": 0.28166701467085664,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.051618913805499336,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 293.83215861822146,
+      "max_overlap_m": 0.004695751736886633,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.034890528271338,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.00223994262775129,
+      "final_kinetic_J": 3.9855178152996325e-12,
+      "final_max_speed_m_s": 2.820573752369209e-06,
+      "max_vertical_velocity_m_s": 0.13279634392595469,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    },
+    "bucket_500us_r2": {
+      "kind": "bucket",
+      "dt_s": 0.0005,
+      "duration_s": 2.0,
+      "particle_count": 1,
+      "particle_diameter_m": 0.08,
+      "first_contact_s": 0.17400000000000013,
+      "first_separation_s": 0.25150000000000017,
+      "incoming_speed_m_s": 1.7020349999999955,
+      "outgoing_speed_m_s": 0.08785719795894283,
+      "normal_restitution_ratio": 0.17238414600155516,
+      "normal_approach_speed_m_s": 1.6339496479468338,
+      "normal_separation_speed_m_s": 0.28166701467085664,
+      "sustained_contact_without_separation": false,
+      "restitution_ratio": 0.051618913805499336,
+      "restitution_definition": "Vertical rebound/approach ratio; oblique bucket is a proxy",
+      "peak_contact_force_N": 293.83215861822146,
+      "max_overlap_m": 0.004695751736886633,
+      "initial_energy_J": 5.072294499402912,
+      "final_energy_J": 4.034890528271338,
+      "maximum_energy_above_initial_J": 0.0,
+      "largest_step_energy_increase_J": 0.00223994262775129,
+      "final_kinetic_J": 3.9855178152996325e-12,
+      "final_max_speed_m_s": 2.820573752369209e-06,
+      "max_vertical_velocity_m_s": 0.13279634392595469,
+      "contact_parameters": {
+        "friction": [
+          0.85,
+          0.85,
+          0.003,
+          0.001,
+          0.001
+        ],
+        "solref": [
+          0.008,
+          1.0
+        ],
+        "solimp": [
+          0.95,
+          0.99,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "dim": 6
+      },
+      "solver_warning_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physical_calibration": false
+    }
+  },
+  "repeatability": {
+    "ground_2000us": true,
+    "ground_1000us": true,
+    "ground_500us": true,
+    "pair_2000us": true,
+    "pair_1000us": true,
+    "pair_500us": true,
+    "bed_2000us": true,
+    "bed_1000us": true,
+    "bed_500us": true,
+    "bucket_2000us": true,
+    "bucket_1000us": true,
+    "bucket_500us": true
+  },
+  "transition_inputs": {
+    "input_0": {
+      "transitions": {
+        "bank_to_fluid": {
+          "count": 347,
+          "sum_delta_kinetic_J": -1.5830016823962225,
+          "positive_kinetic_increments_J": 0.0,
+          "sum_delta_potential_J": -2.0923977335041855,
+          "max_potential_increment_J": 4.218056673740648
+        },
+        "fluid_to_particle": {
+          "count": 171,
+          "sum_delta_kinetic_J": -6.829055343602521,
+          "positive_kinetic_increments_J": 0.0,
+          "sum_delta_potential_J": 89.62147634394569,
+          "max_potential_increment_J": 1.086953351230477
+        },
+        "fluid_transport_and_return": {
+          "count": 1354,
+          "sum_delta_kinetic_J": -269.8354724805647,
+          "positive_kinetic_increments_J": 60.26609253980986,
+          "sum_delta_potential_J": -94.22162132606172,
+          "max_potential_increment_J": 35.37504954778706
+        },
+        "particle_boundary_exit": {
+          "count": 38,
+          "sum_delta_kinetic_J": -44.48965035114734,
+          "positive_kinetic_increments_J": 0.0,
+          "sum_delta_potential_J": -11.58950594698399,
+          "max_potential_increment_J": 0.013206588108005235
+        },
+        "particle_to_bank": {
+          "count": 71,
+          "sum_delta_kinetic_J": -0.0009485721593831542,
+          "positive_kinetic_increments_J": 0.0,
+          "sum_delta_potential_J": 22.48886913824026,
+          "max_potential_increment_J": 1.4983038778809714
+        }
+      },
+      "births": 171,
+      "min_native_vertical_clearance_m": 0.0022939832631075907,
+      "births_with_native_overlap": 0,
+      "birth_collision_probe_available": false,
+      "interpretation": "Instantaneous representation-transfer changes, not continuous actuator work or collision dissipation; potential relocation remains unclosed."
+    }
+  },
+  "physical_validation": false,
+  "birth_comparison": {
+    "cases": {
+      "original": {
+        "transitions": {
+          "bank_to_fluid": {
+            "count": 309,
+            "sum_delta_kinetic_J": -1.199363961036653,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": -0.26798702222004067,
+            "max_potential_increment_J": 2.590851176326396
+          },
+          "fluid_to_particle": {
+            "count": 240,
+            "sum_delta_kinetic_J": -11.449401219812783,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": 121.37534848378345,
+            "max_potential_increment_J": 1.2303855192003539
+          },
+          "fluid_transport_and_return": {
+            "count": 501,
+            "sum_delta_kinetic_J": -219.35221358773336,
+            "positive_kinetic_increments_J": 62.27300704321344,
+            "sum_delta_potential_J": -243.62430911635602,
+            "max_potential_increment_J": 74.9510397698541
+          },
+          "particle_boundary_exit": {
+            "count": 1,
+            "sum_delta_kinetic_J": -2.50378575755726,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": -0.2510266051067447,
+            "max_potential_increment_J": -0.2510266051067447
+          },
+          "particle_to_bank": {
+            "count": 68,
+            "sum_delta_kinetic_J": -0.0025177529386124498,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": 64.85527397727492,
+            "max_potential_increment_J": 1.8283613206222071
+          }
+        },
+        "births": 240,
+        "min_native_vertical_clearance_m": 0.002001606153301083,
+        "births_with_native_overlap": 212,
+        "birth_collision_probe_available": true,
+        "interpretation": "Instantaneous representation-transfer changes, not continuous actuator work or collision dissipation; potential relocation remains unclosed.",
+        "bucket_kg": 20.135682066016376,
+        "max_mass_error_kg": 6.912159733474255e-11,
+        "peak_reaction_N": 14487.736369145146,
+        "birth_guard": null,
+        "max_particle_speed_m_s": 6.6331898141419074,
+        "solver_warnings": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guarded": {
+        "transitions": {
+          "bank_to_fluid": {
+            "count": 309,
+            "sum_delta_kinetic_J": -0.7959549968692893,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": -1.846060968346137,
+            "max_potential_increment_J": 2.50213656692722
+          },
+          "fluid_to_particle": {
+            "count": 166,
+            "sum_delta_kinetic_J": -11.011035437427205,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": 82.433666694149,
+            "max_potential_increment_J": 0.8047405274883204
+          },
+          "fluid_transport_and_return": {
+            "count": 501,
+            "sum_delta_kinetic_J": -108.30208456673955,
+            "positive_kinetic_increments_J": 131.5156993846749,
+            "sum_delta_potential_J": -215.09370439229315,
+            "max_potential_increment_J": 92.35734199623039
+          },
+          "particle_to_bank": {
+            "count": 33,
+            "sum_delta_kinetic_J": -0.00022400342279393914,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": 37.38944485126558,
+            "max_potential_increment_J": 1.5115537642086565
+          }
+        },
+        "births": 166,
+        "min_native_vertical_clearance_m": 0.02649891085086714,
+        "births_with_native_overlap": 0,
+        "birth_collision_probe_available": true,
+        "interpretation": "Instantaneous representation-transfer changes, not continuous actuator work or collision dissipation; potential relocation remains unclosed.",
+        "bucket_kg": 0.0,
+        "max_mass_error_kg": 4.547473508864641e-11,
+        "peak_reaction_N": 19225.241077297895,
+        "birth_guard": {
+          "attempts": 1798,
+          "rejected": 1632,
+          "max_rejected_overlap_m": 0.019087606620681215,
+          "policy": "Reject penetrating native contacts; retain mass in residual field; no particle relocation"
+        },
+        "max_particle_speed_m_s": 3.7511118610582073,
+        "solver_warnings": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "guarded_repeat": {
+        "transitions": {
+          "bank_to_fluid": {
+            "count": 309,
+            "sum_delta_kinetic_J": -0.7959549968692893,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": -1.846060968346137,
+            "max_potential_increment_J": 2.50213656692722
+          },
+          "fluid_to_particle": {
+            "count": 166,
+            "sum_delta_kinetic_J": -11.011035437427205,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": 82.433666694149,
+            "max_potential_increment_J": 0.8047405274883204
+          },
+          "fluid_transport_and_return": {
+            "count": 501,
+            "sum_delta_kinetic_J": -108.30208456673955,
+            "positive_kinetic_increments_J": 131.5156993846749,
+            "sum_delta_potential_J": -215.09370439229315,
+            "max_potential_increment_J": 92.35734199623039
+          },
+          "particle_to_bank": {
+            "count": 33,
+            "sum_delta_kinetic_J": -0.00022400342279393914,
+            "positive_kinetic_increments_J": 0.0,
+            "sum_delta_potential_J": 37.38944485126558,
+            "max_potential_increment_J": 1.5115537642086565
+          }
+        },
+        "births": 166,
+        "min_native_vertical_clearance_m": 0.02649891085086714,
+        "births_with_native_overlap": 0,
+        "birth_collision_probe_available": true,
+        "interpretation": "Instantaneous representation-transfer changes, not continuous actuator work or collision dissipation; potential relocation remains unclosed.",
+        "bucket_kg": 0.0,
+        "max_mass_error_kg": 4.547473508864641e-11,
+        "peak_reaction_N": 19225.241077297895,
+        "birth_guard": {
+          "attempts": 1798,
+          "rejected": 1632,
+          "max_rejected_overlap_m": 0.019087606620681215,
+          "policy": "Reject penetrating native contacts; retain mass in residual field; no particle relocation"
+        },
+        "max_particle_speed_m_s": 3.7511118610582073,
+        "solver_warnings": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "guarded_repeat_bitwise": true,
+    "tool_positions_identical": true,
+    "tool_velocities_identical": true,
+    "physical_validation": false
+  }
+}

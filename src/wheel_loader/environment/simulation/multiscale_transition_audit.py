@@ -16,6 +16,7 @@ class TransitionAudit:
         self.bodies, self.geoms, self.q, self.v = bodies, geoms, q, v
         self.options = options
         self.events, self.samples, self.births = [], [], []
+        self.birth_probe = None
         self.path = None
         if options.get('path'):
             with np.load(options['path']) as a:
@@ -82,6 +83,23 @@ class TransitionAudit:
                          point=np.asarray(point).tolist(), velocity=self.d.qvel[self.v[slot]:self.v[slot]+3].tolist(),
                          bilinear_clearance_m=float(point[2]-r-self.bank.surface(point[:2])),
                          native_vertical_clearance_m=float(point[2]-r-native_height))
+        if self.options.get('birth_collision_probe'):
+            # A separate data object prevents diagnostics from changing the
+            # running solver state or warm starts. The model is read-only here.
+            if self.birth_probe is None:self.birth_probe=mujoco.MjData(self.m)
+            probe=self.birth_probe
+            mujoco.mj_copyData(probe,self.m,self.d)
+            mujoco.mj_forward(self.m,probe)
+            relevant=[(ci,c) for ci,c in enumerate(probe.contact) if int(self.geoms[slot]) in (int(c.geom1),int(c.geom2))]
+            peak=0.
+            for ci,c in relevant:
+                f=np.zeros(6);mujoco.mj_contactForce(self.m,probe,ci,f)
+                peak=max(peak,float(np.linalg.norm(f[:3])))
+            event['birth_collision_probe']=dict(contact_count=len(relevant),
+                penetrating_contacts=sum(c.dist<0 for _,c in relevant),
+                maximum_overlap_m=max((max(0.,-float(c.dist)) for _,c in relevant),default=0.),
+                peak_contact_force_N=peak,
+                contact_geom_names=[[self.m.geom(int(c.geom1)).name,self.m.geom(int(c.geom2)).name] for _,c in relevant])
         self.births.append(event)
 
     def observe(self, t, live, inside, edge, ledger, activated):

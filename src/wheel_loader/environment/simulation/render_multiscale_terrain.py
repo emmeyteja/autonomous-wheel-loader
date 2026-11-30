@@ -65,6 +65,8 @@ def render(folder):
             lines=[f'{result["case"].upper()} | t={row[0]:.2f} s',f'Cell: {result["cell_m"]:.2f} m',f'Particle d: {result["particle_diameter_m"]:.2f} m',f'Active slots: {int(row[13])}','',
                 f'Bank: {l["resting_continuum_mass_kg"]:.1f} kg',f'Particles: {l["active_particle_mass_kg"]:.1f} kg',f'Fluid: {l["fluidized_mass_kg"]:.1f} kg',f'Bucket: {l["bucket_retained_mass_kg"]:.1f} kg',f'Spill/exit: {l["spilled_exited_mass_kg"]:.1f} kg',f'Balance: {l["mass_residual_kg"]:.1e} kg','',
                 f'Resolved force: {np.linalg.norm(row[4:7]):.0f} N','Reaction is INCOMPLETE',*(['Field: particle drag only','No field-bucket contact'] if conservative else ['Fluid force feedback missing']),'', 'Cyan: failure plane boundary','Brown bank: resting continuum','NO full-pile DEM','NO breakout/retention test','NO material calibration']
+            if result.get('birth_contact_guard'):
+                lines.extend(['Native birth guard ON','Rejects overlap; no relocation'])
             if force_audit is not None:
                 audit=force_audit[min(i*5,len(force_audit)-1)]
                 lines=[f'PENETRATION | t={row[0]:.2f} s',f'Cell / d: {result["cell_m"]:.2f}/{result["particle_diameter_m"]:.2f} m',
